@@ -13,13 +13,14 @@ export function About() {
           <div>
             <p className="retro-eyebrow">About</p>
             <p className="display mt-5 max-w-3xl text-[1.6rem] font-semibold leading-snug text-[var(--ink)] sm:text-[2.1rem]">
-              Most of my work has lived in the gap between what a business needs
-              and what its software actually does.
+              For more than ten years, my job has been making software do what a
+              business actually needs.
             </p>
             <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[var(--ink-soft)]">
-              I&apos;ve done it as a consultant, an analyst, and a QA engineer. The
-              titles changed but the job stayed the same: listen closely, get the
-              data where it needs to go, and build tools people keep using.
+              I tested trading platforms at Nasdaq/Calypso, built reporting and
+              tools for a Marathon Petroleum refinery, and rolled out Medallia for
+              Fortune 100 clients. In each job, I started by listening to the
+              people who would use what I built.
             </p>
           </div>
           <figure className="polaroid polaroid--tilt-right mx-auto w-48 sm:w-56 md:mr-12 lg:mr-16">

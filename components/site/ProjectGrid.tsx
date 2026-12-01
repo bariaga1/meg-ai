@@ -26,7 +26,7 @@ export function ProjectGrid() {
             Things I&apos;m building
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[var(--ink-soft)]">
-            Personal work that shows newer stacks. Live demos will land here as
+            What I&apos;ve been building since October 2025. Demos go up here as
             each one is hosted.
           </p>
         </div>

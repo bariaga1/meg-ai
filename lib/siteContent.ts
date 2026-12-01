@@ -33,7 +33,7 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "$5M+",
     unit: "in renewals secured",
     story:
-      "Led technical delivery for two at-risk enterprise accounts, resolving delivery issues, getting ahead of risk, and keeping client stakeholders in the loop before they had to ask.",
+      "Took over technical delivery for a consumer-tech client and a telecom client that were at risk after earlier quality problems. Both renewed.",
     source: "Medallia",
     extras: [
       { metric: "2", unit: "at-risk enterprise accounts turned around" },
@@ -43,9 +43,9 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
       challenge:
         "Two enterprise accounts, a consumer-tech client and a telecom client, were already at risk when he joined the team. Earlier quality incidents had cost their trust, and the telecom client also felt ignored.",
       action:
-        "Made quality non-negotiable, delivering a continuous run of projects and ad hoc requests with no rework, and kept the telecom client informed before they had to ask.",
+        "Every project and ad hoc request after that shipped without rework. The telecom client, who had felt ignored, got updates before they had to ask for them.",
       result:
-        "Trust was rebuilt over time, client NPS rose 25+ points, and both accounts renewed for $5M+.",
+        "Trust came back slowly. Client NPS rose 25+ points, and both accounts renewed, worth $5M+.",
       tags: ["Client recovery", "Quality assurance", "Stakeholder communication"],
       ask: "How did he turn around the at-risk accounts?",
       keywords: ["renewals", "renewed", "at-risk", "accounts", "turnaround", "turn around", "rescue", "saved", "trust", "NPS", "quality", "client recovery", "churn"],
@@ -56,13 +56,13 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "25+",
     unit: "Fortune 100 implementations",
     story:
-      "Delivered end to end, from discovery and data integration through launch, consistently on time or ahead of schedule.",
+      "For clients like Apple, Comcast, T-Mobile and Ford, from the first discovery call to launch. Every one landed on time or early.",
     source: "Medallia",
     detail: {
       challenge:
         "Fortune 100 clients across tech, telecom, insurance and automotive, including Apple, Comcast, T-Mobile, Anthem and Ford (North America and Europe). Projects ran from a few weeks to three-month rollouts, often several in parallel.",
       action:
-        "Owned the work from discovery through design, configuration, data integration, testing and launch on lean teams of 4–6, led projects for Comcast and Apple, worked with Product and Engineering to close gaps, and trained client teams.",
+        "Ran each project from discovery to launch with a team of 4–6, often several at once. Led the Comcast and Apple projects, brought in Product and Engineering when the platform fell short, and trained client teams to use what we built.",
       result: "25+ launches, each delivered on time or early.",
       tags: ["Implementation", "Discovery", "Data integration", "UAT"],
       ask: "What did his implementations involve?",
@@ -74,15 +74,15 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "10M+",
     unit: "customer records in real time",
     story:
-      "Built CX data pipelines tailored to how each client's data arrived, feeding live dashboards, customer alerts, and CRM integrations.",
+      "Each client's data arrived differently, so each one got its own pipeline. The output fed live dashboards, customer alerts and the client's CRM.",
     source: "Medallia",
     detail: {
       challenge:
         "Customer data came from many sources: scheduled secure flat-file transfers and SQL databases carrying point-of-sale and commerce data, website analytics, Google reviews and Facebook feedback.",
       action:
-        "Built a different set of pipelines for each client, designed around how their upstream data was delivered, and shaped it for downstream use: real-time dashboards, customer alerts and CRM integrations.",
+        "Designed each client's pipelines around how their data showed up, whether that was scheduled SFTP files or a SQL database, then shaped it for dashboards, alerts and CRM sync.",
       result:
-        "10M+ records powering real-time analytics across 100+ Medallia, Tableau and Power BI dashboards, giving 2,000+ users per account live data to base their decisions on.",
+        "10M+ records flowing into 100+ Medallia, Tableau and Power BI dashboards, used by 2,000+ people per account.",
       tags: ["Data pipelines", "SQL", "Power BI", "CRM integration"],
       ask: "How did he build the 10M-record pipelines?",
       keywords: ["pipelines", "pipeline", "data sources", "10M", "records", "record", "flat files", "SFTP", "SQL", "ETL", "ingestion", "point of sale", "commerce", "reviews", "CRM", "real time", "alerts", "dashboards", "web dashboards", "analytics", "Power BI", "Tableau"],
@@ -110,9 +110,9 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
   {
     id: "sentiment-model",
     metric: "40%",
-    unit: "less manual review, risks caught sooner",
+    unit: "less manual feedback review",
     story:
-      "Helped build a sentiment model that sorted customer feedback with 84% accuracy, so Customer Success could spot shifts without reading every comment.",
+      "Helped build a model that read customer feedback and flagged the comments that needed attention, with 84% accuracy.",
     source: "Medallia",
     detail: {
       challenge:
@@ -132,11 +132,11 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
 export const SITE_ABOUT_CARDS = [
   {
     label: "Lately",
-    text: "It started with wanting stronger software engineering fundamentals. That grew into curiosity about what's really happening under the hood of applied AI. So I took what I learned from programming coursework and turned it into my own projects. AI helps me move faster, but I test everything, make sure I understand what it's doing, and keep the judgment calls my own. Now I keep learning the same way, by building.",
+    text: "I wanted stronger software engineering fundamentals, and I got curious about how applied AI really works. After some programming coursework, I started building my own projects. I use AI to move faster, but I test what it writes and make sure I understand it before I keep it.",
   },
   {
     label: "What's next for me",
-    text: "Putting what I've been learning to work on real problems. Understanding what people need is still where I start. What's new is how much more I can do from there myself: prototype an idea quickly, test it until it holds up, and explain clearly how it works. I'm excited to keep growing that.",
+    text: "I'm looking for a role that keeps me close to both the clients and the technical work. I still start by figuring out what people need. What's changed is that I can now build a working first version myself instead of stopping at the spec.",
   },
 ] as const;
 
@@ -156,27 +156,27 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Senior Technical Consultant, Professional Services",
     location: "Remote - CA",
     summary:
-      "Led enterprise CX platform implementations for Fortune 100 clients, and became the person they relied on to get things right, from the first discovery call through years of growth after launch.",
+      "Implemented Medallia's customer experience platform for Fortune 100 clients, and stayed their go-to person for years after launch.",
     bullets: [
       {
-        lead: "Full lifecycle delivery.",
-        body: "Owned implementations from REST API and SFTP integrations to real-time customer alerts, through QA, UAT, and launch.",
+        lead: "Implementations.",
+        body: "Owned each project from the REST API and SFTP integrations through QA, UAT and launch.",
       },
       {
-        lead: "Access at scale.",
-        body: "Configured SSO and role-based access across complex client org hierarchies, so 2,000+ users per account each saw the data relevant to their role.",
+        lead: "SSO and permissions.",
+        body: "Set up SSO and role-based access across complex client org charts, so each of the 2,000+ users per account saw the data for their role.",
       },
       {
-        lead: "Applied AI.",
-        body: "Helped build a context-aware sentiment model that replaced word-based scoring, flagging customer comments that needed attention with 84% accuracy and cutting manual review by 40%.",
+        lead: "Sentiment model.",
+        body: "Helped replace word-based scoring with a context-aware model that flagged customer comments needing attention with 84% accuracy and cut manual review by 40%.",
       },
       {
         lead: "AI-assisted refactoring.",
-        body: "Used AI to refactor aging custom modules that had slowed as client data grew, getting load times back down and cutting development time, with unit tests to keep every client feature working.",
+        body: "Used AI to refactor old custom modules that had slowed down as client data grew. Load times came back down and development sped up, with unit tests confirming every client feature still worked.",
       },
       {
-        lead: "Reporting at scale.",
-        body: "Built and maintained 100+ dashboards across Medallia, Tableau, and Power BI with automated daily reporting.",
+        lead: "Dashboards.",
+        body: "Built and maintained 100+ Medallia, Tableau and Power BI dashboards that refreshed automatically every day.",
       },
       {
         lead: "Mentorship.",
@@ -190,7 +190,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Senior Business Analyst",
     location: "Hybrid / Oakland - CA",
     summary:
-      "Partnered with refinery engineering, compliance, and operations teams to build the reporting and tools that kept a California refinery aligned with regulatory priorities.",
+      "Built reporting and tools for a California refinery, working with its engineering, compliance and operations teams to keep the site in compliance.",
     bullets: [
       {
         lead: "Predictive maintenance.",
@@ -212,11 +212,11 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Infrastructure Quality Engineer",
     location: "San Francisco - CA",
     summary:
-      "Validated and maintained enterprise trading platforms and integrated third-party financial systems so market data flowed in accurately and on time.",
+      "Tested and maintained enterprise trading platforms and the third-party market data feeds they depended on.",
     bullets: [
       {
         lead: "Market data integrations.",
-        body: "Led validation and integration of Bloomberg and Reuters interfaces, the feeds traders relied on every day.",
+        body: "Led validation and integration of the Bloomberg and Reuters interfaces.",
       },
       {
         lead: "Test automation.",

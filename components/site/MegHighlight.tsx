@@ -26,9 +26,9 @@ export function MegHighlight({ onOpen, megMood }: MegHighlightProps) {
               </p>
               <h2 className="display mt-2 text-3xl sm:text-5xl">Meet Meg</h2>
               <p className="mt-2 max-w-xl text-[15px] leading-relaxed opacity-90">
-                Meg knows my resume and side projects inside out. Ask about a
-                role, a skill, or any number you saw above. She answers from the
-                real record and sends you to me for anything else.
+                Meg has read my resume and project notes. Ask her about a role, a
+                skill, or any number on this page. If she doesn&apos;t know, she&apos;ll
+                give you my email.
               </p>
             </div>
           </div>

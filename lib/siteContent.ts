@@ -120,7 +120,7 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
       action:
         "Brought the feedback together, cleaned and structured the text, and partnered with an ML engineer to compare two approaches: TF-IDF, which weights individual words, and pretrained text embeddings, which capture what a whole comment means. Embeddings read tone, slang and context better, so they fed a logistic regression model that labeled feedback positive, negative or neutral. He also built a self-service dashboard where teams could track sentiment over time, drill into recurring themes and read the comments behind a trend.",
       result:
-        "84% classification accuracy, 40% less manual feedback review, and at-risk customer comments flagged earlier.",
+        "Customer comments that needed attention were flagged with 84% accuracy, and manual feedback review dropped by 40%.",
       tags: ["NLP", "Text embeddings", "Model evaluation", "Self-service dashboards"],
       ask: "How did the sentiment model work?",
       keywords: ["sentiment model", "sentiment analysis", "sentiment", "classifier", "classification", "NLP", "TF-IDF", "embeddings", "logistic regression", "machine learning", "ML engineer", "feedback", "survey comments", "social media", "positive", "negative", "neutral", "tone", "slang", "themes", "trends", "self-service dashboard"],
@@ -168,7 +168,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
       },
       {
         lead: "Applied AI.",
-        body: "Helped build a context-aware sentiment model that replaced word-based scoring, reaching 84% accuracy, cutting manual review by 40%, and flagging at-risk customer comments earlier.",
+        body: "Helped build a context-aware sentiment model that replaced word-based scoring, flagging customer comments that needed attention with 84% accuracy and cutting manual review by 40%.",
       },
       {
         lead: "AI-assisted refactoring.",

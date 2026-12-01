@@ -36,7 +36,7 @@ Top impact:
 - Delivered 25+ implementation projects across Fortune 100 accounts, owning the full lifecycle from REST API and SFTP integrations to real-time customer alerts, through QA, UAT, and launch, consistently on time or ahead of schedule
 - Built end-to-end CX data pipelines that turned 10M+ raw customer records into real-time dashboards, customer alerts, and CRM integrations
 Supporting detail:
-- Helped build a context-aware sentiment model to replace word-based scoring, reaching 84% accuracy, cutting manual review by 40%, and flagging at-risk customer comments earlier
+- Helped build a context-aware sentiment model to replace word-based scoring, flagging customer comments that needed attention with 84% accuracy and cutting manual review by 40%
 - Ran discovery with enterprise stakeholders and turned their needs into solution designs and technical specs, bringing in Product and Engineering when the platform needed more
 - Configured SSO and role-based access across complex client org hierarchies, so 2,000+ users per account each saw the data relevant to their role
 - Built and maintained 100+ dashboards across Medallia, Tableau, and Power BI with automated daily reporting, so global teams could see how customers felt as it happened

@@ -74,18 +74,18 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "10M+",
     unit: "customer records in real time",
     story:
-      "Built CX data pipelines tailored to how each client's data arrived, feeding live dashboards, closed-loop alerts, and CRM integrations.",
+      "Built CX data pipelines tailored to how each client's data arrived, feeding live dashboards, customer alerts, and CRM integrations.",
     source: "Medallia",
     detail: {
       challenge:
         "Customer data came from many sources: scheduled secure flat-file transfers and SQL databases carrying point-of-sale and commerce data, website analytics, Google reviews and Facebook feedback.",
       action:
-        "Built a different set of pipelines for each client, designed around how their upstream data was delivered, and shaped it for downstream use: real-time dashboards, closed-loop alerts and CRM integrations.",
+        "Built a different set of pipelines for each client, designed around how their upstream data was delivered, and shaped it for downstream use: real-time dashboards, customer alerts and CRM integrations.",
       result:
-        "10M+ records powering real-time analytics across native web dashboards and 60+ Power BI dashboards, giving 2,000+ users per account live data to base their decisions on.",
+        "10M+ records powering real-time analytics across 100+ Medallia, Tableau and Power BI dashboards, giving 2,000+ users per account live data to base their decisions on.",
       tags: ["Data pipelines", "SQL", "Power BI", "CRM integration"],
       ask: "How did he build the 10M-record pipelines?",
-      keywords: ["pipelines", "pipeline", "data sources", "10M", "records", "record", "flat files", "SQL", "ETL", "ingestion", "point of sale", "commerce", "reviews", "CRM", "real time", "dashboards", "web dashboards", "analytics", "Power BI"],
+      keywords: ["pipelines", "pipeline", "data sources", "10M", "records", "record", "flat files", "SFTP", "SQL", "ETL", "ingestion", "point of sale", "commerce", "reviews", "CRM", "real time", "alerts", "dashboards", "web dashboards", "analytics", "Power BI", "Tableau"],
     },
   },
   {
@@ -126,24 +126,6 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
       keywords: ["sentiment model", "sentiment analysis", "sentiment", "classifier", "classification", "NLP", "TF-IDF", "embeddings", "logistic regression", "machine learning", "ML engineer", "feedback", "survey comments", "social media", "positive", "negative", "neutral", "tone", "slang", "themes", "trends", "self-service dashboard"],
     },
   },
-  {
-    id: "offshore-teams",
-    metric: "97%",
-    unit: "of client requests delivered on time (SLA)",
-    story:
-      "Led two offshore teams of 6+ analysts and engineers across concurrent enterprise engagements.",
-    source: "Medallia",
-    detail: {
-      challenge:
-        "A steady stream of ad hoc requests from many clients at once, handled by two offshore teams of analysts and engineers.",
-      action:
-        "Made sure every request was acknowledged and routed, tracked work across the teams on a shared dashboard, and ran daily stand-ups to follow up and bring in subject-matter experts when needed.",
-      result: "97% SLA compliance across concurrent client engagements.",
-      tags: ["Team leadership", "Offshore delivery", "SLA management"],
-      ask: "How did he run the offshore teams?",
-      keywords: ["offshore teams", "offshore", "SLA", "97%", "stand-ups", "standups", "ad hoc requests", "team leadership", "managed", "teams", "requests"],
-    },
-  },
 ];
 
 /** The About section's two forward-looking cards. */
@@ -174,23 +156,27 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Senior Technical Consultant, Professional Services",
     location: "Remote - CA",
     summary:
-      "Led enterprise CX platform implementations for Fortune 100 clients, working directly with stakeholders to understand what they needed and building the platform around it.",
+      "Led enterprise CX platform implementations for Fortune 100 clients, and became the person they relied on to get things right, from the first discovery call through years of growth after launch.",
     bullets: [
       {
         lead: "Full lifecycle delivery.",
-        body: "Owned discovery, solution design, platform configuration, data integration, custom workflows, UAT, and launch.",
+        body: "Owned implementations from REST API and SFTP integrations to real-time customer alerts, through QA, UAT, and launch.",
+      },
+      {
+        lead: "Access at scale.",
+        body: "Configured SSO and role-based access across complex client org hierarchies, so 2,000+ users per account each saw the data relevant to their role.",
       },
       {
         lead: "Applied AI.",
-        body: "Built an AI-assisted sentiment classification model (84% accuracy) that reduced manual feedback review by 40% and helped surface at-risk accounts earlier.",
-      },
-      {
-        lead: "Team leadership.",
-        body: "Managed two offshore teams across concurrent engagements while maintaining 97% SLA compliance.",
+        body: "Helped build a context-aware sentiment model that replaced word-based scoring, reaching 84% accuracy and cutting manual review by 40%. Used AI to refactor aging custom modules, with unit tests to keep every client feature working.",
       },
       {
         lead: "Reporting at scale.",
-        body: "Built and maintained 60+ Power BI dashboards with automated daily reporting for 2,000+ users per account.",
+        body: "Built and maintained 100+ dashboards across Medallia, Tableau, and Power BI with automated daily reporting.",
+      },
+      {
+        lead: "Mentorship.",
+        body: "Mentored new consultants and offshore analysts, and built reusable templates that made each implementation smoother than the last.",
       },
     ],
   },
@@ -198,14 +184,10 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     dates: "September 2017 – December 2020",
     company: "Marathon Petroleum",
     title: "Senior Business Analyst",
-    location: "Remote / Oakland - CA",
+    location: "Hybrid / Oakland - CA",
     summary:
-      "Worked on site at a California refinery, partnering with engineering, compliance, and operations on technical solutions and reporting.",
+      "Partnered with refinery engineering, compliance, and operations teams to build the reporting and tools that kept a California refinery aligned with regulatory priorities.",
     bullets: [
-      {
-        lead: "Operational tools.",
-        body: "Delivered web-based tools that reduced compliance penalties by $250K annually.",
-      },
       {
         lead: "Predictive maintenance.",
         body: "Led predictive maintenance using OSI PI sensor data, improving safety and generating multimillion-dollar savings in reduced downtime.",
@@ -213,6 +195,10 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
       {
         lead: "Workforce compliance.",
         body: "Built an application used by up to 750 craft workers and contractors that helped avoid $500K+ in overtime penalties over two years.",
+      },
+      {
+        lead: "Self-service reporting.",
+        body: "Trained refinery engineers to build their own calculated PI nodes for ad hoc reporting, replacing one-on-one requests to analysts.",
       },
     ],
   },
@@ -222,11 +208,11 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Infrastructure Quality Engineer",
     location: "San Francisco - CA",
     summary:
-      "Validated and maintained enterprise trading platforms, integrating third-party financial systems and real-time market data.",
+      "Validated and maintained enterprise trading platforms and integrated third-party financial systems so market data flowed in accurately and on time.",
     bullets: [
       {
         lead: "Market data integrations.",
-        body: "Led validation of Bloomberg and Reuters interfaces for accurate data flow into trading platforms.",
+        body: "Led validation and integration of Bloomberg and Reuters interfaces, the feeds traders relied on every day.",
       },
       {
         lead: "Test automation.",
@@ -244,7 +230,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Associate Consultant / Data Analyst Intern",
     location: "San Jose - CA",
     summary:
-      "International BI program focused on data architecture, ETL, and visualization.",
+      "Selected for an international Business Intelligence training program in India covering data architecture, ETL, and visualization.",
     bullets: [
       {
         lead: "ETL and models.",

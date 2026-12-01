@@ -47,7 +47,7 @@ export const GROUNDING_CASES: GroundingCase[] = [
     id: "medallia-offshore",
     question: "Have you managed offshore teams?",
     mustRetrieveIds: ["medallia"],
-    mustAppearInContext: ["offshore", "97%"],
+    mustAppearInContext: ["offshore", "Mentored"],
   },
   {
     id: "medallia-implementations",
@@ -324,7 +324,7 @@ export const GROUNDING_CASES: GroundingCase[] = [
     id: "summary",
     question: "Give me a quick overview of your background.",
     mustRetrieveIds: ["summary"],
-    mustAppearInContext: ["10+ years", "Fortune 100"],
+    mustAppearInContext: ["10+ years", "enterprise SaaS"],
   },
   {
     id: "education",

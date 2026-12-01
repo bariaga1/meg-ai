@@ -211,7 +211,6 @@ describe("highlight stories", () => {
       ["What data sources did his pipelines use?", "pipelines"],
       ["How did the overtime tracking app work?", "compliance-app"],
       ["How was the sentiment classifier built?", "sentiment-model"],
-      ["How did he keep 97% SLA?", "offshore-teams"],
     ];
     for (const [question, id] of cases) {
       const ids = retrieveResumeContext(question).map((h) => h.id);

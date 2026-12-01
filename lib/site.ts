@@ -14,7 +14,7 @@ export function siteUrl(): string {
 export const SITE_NAME = "Omega Bariagaber";
 export const SITE_TITLE = "Omega Bariagaber · Work, projects, and my personal AI agent";
 export const SITE_DESCRIPTION =
-  "Technical implementation leader in applied AI and data integration. Browse the work and side projects, or ask Meg, the AI that knows my resume inside out.";
+  "Technical implementation leader in applied AI and data integration. Browse the work and side projects, or ask Meg, an AI assistant that answers questions about my resume.";
 
 export const SITE_EMAIL = "omegabariagaber@gmail.com";
 export const SITE_LINKEDIN = "https://www.linkedin.com/in/obariagaber/";

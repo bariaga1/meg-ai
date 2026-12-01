@@ -33,7 +33,7 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "$5M+",
     unit: "in renewals secured",
     story:
-      "Led technical delivery for two at-risk enterprise accounts, resolving delivery issues, getting ahead of risk, and keeping client stakeholders in the loop before they had to ask.",
+      "Took over technical delivery for a consumer-tech client and a telecom client that were at risk after earlier quality problems. Both renewed.",
     source: "Medallia",
     extras: [
       { metric: "2", unit: "at-risk enterprise accounts turned around" },
@@ -43,9 +43,9 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
       challenge:
         "Two enterprise accounts, a consumer-tech client and a telecom client, were already at risk when he joined the team. Earlier quality incidents had cost their trust, and the telecom client also felt ignored.",
       action:
-        "Made quality non-negotiable, delivering a continuous run of projects and ad hoc requests with no rework, and kept the telecom client informed before they had to ask.",
+        "Every project and ad hoc request after that shipped without rework. The telecom client, who had felt ignored, got updates before they had to ask for them.",
       result:
-        "Trust was rebuilt over time, client NPS rose 25+ points, and both accounts renewed for $5M+.",
+        "Trust came back slowly. Client NPS rose 25+ points, and both accounts renewed, worth $5M+.",
       tags: ["Client recovery", "Quality assurance", "Stakeholder communication"],
       ask: "How did he turn around the at-risk accounts?",
       keywords: ["renewals", "renewed", "at-risk", "accounts", "turnaround", "turn around", "rescue", "saved", "trust", "NPS", "quality", "client recovery", "churn"],
@@ -56,13 +56,13 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "25+",
     unit: "Fortune 100 implementations",
     story:
-      "Delivered end to end, from discovery and data integration through launch, consistently on time or ahead of schedule.",
+      "For clients like Apple, Comcast, T-Mobile and Ford, from the first discovery call to launch. Every one landed on time or early.",
     source: "Medallia",
     detail: {
       challenge:
         "Fortune 100 clients across tech, telecom, insurance and automotive, including Apple, Comcast, T-Mobile, Anthem and Ford (North America and Europe). Projects ran from a few weeks to three-month rollouts, often several in parallel.",
       action:
-        "Owned the work from discovery through design, configuration, data integration, testing and launch on lean teams of 4–6, led projects for Comcast and Apple, worked with Product and Engineering to close gaps, and trained client teams.",
+        "Ran each project from discovery to launch with a team of 4–6, often several at once. Led the Comcast and Apple projects, brought in Product and Engineering when the platform fell short, and trained client teams to use what we built.",
       result: "25+ launches, each delivered on time or early.",
       tags: ["Implementation", "Discovery", "Data integration", "UAT"],
       ask: "What did his implementations involve?",
@@ -74,18 +74,18 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
     metric: "10M+",
     unit: "customer records in real time",
     story:
-      "Built CX data pipelines tailored to how each client's data arrived, feeding live dashboards, closed-loop alerts, and CRM integrations.",
+      "Each client's data arrived differently, so each one got its own pipeline. The output fed live dashboards, customer alerts and the client's CRM.",
     source: "Medallia",
     detail: {
       challenge:
         "Customer data came from many sources: scheduled secure flat-file transfers and SQL databases carrying point-of-sale and commerce data, website analytics, Google reviews and Facebook feedback.",
       action:
-        "Built a different set of pipelines for each client, designed around how their upstream data was delivered, and shaped it for downstream use: real-time dashboards, closed-loop alerts and CRM integrations.",
+        "Designed each client's pipelines around how their data showed up, whether that was scheduled SFTP files or a SQL database, then shaped it for dashboards, alerts and CRM sync.",
       result:
-        "10M+ records powering real-time analytics across native web dashboards and 60+ Power BI dashboards, giving 2,000+ users per account live data to base their decisions on.",
+        "10M+ records flowing into 100+ Medallia, Tableau and Power BI dashboards, used by 2,000+ people per account.",
       tags: ["Data pipelines", "SQL", "Power BI", "CRM integration"],
       ask: "How did he build the 10M-record pipelines?",
-      keywords: ["pipelines", "pipeline", "data sources", "10M", "records", "record", "flat files", "SQL", "ETL", "ingestion", "point of sale", "commerce", "reviews", "CRM", "real time", "dashboards", "web dashboards", "analytics", "Power BI"],
+      keywords: ["pipelines", "pipeline", "data sources", "10M", "records", "record", "flat files", "SFTP", "SQL", "ETL", "ingestion", "point of sale", "commerce", "reviews", "CRM", "real time", "alerts", "dashboards", "web dashboards", "analytics", "Power BI", "Tableau"],
     },
   },
   {
@@ -110,38 +110,20 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
   {
     id: "sentiment-model",
     metric: "40%",
-    unit: "less manual review, risks caught sooner",
+    unit: "less manual feedback review",
     story:
-      "Helped build a sentiment model that sorted customer feedback with 84% accuracy, so Customer Success could spot shifts without reading every comment.",
+      "Helped build a model that read customer feedback and flagged the comments that needed attention, with 84% accuracy.",
     source: "Medallia",
     detail: {
       challenge:
-        "Customer Success had more feedback than anyone could read, coming from surveys, social media and other sources, so shifts in sentiment and unhappy accounts surfaced late.",
+        "Customer Success had more feedback than anyone could read, coming from surveys, social media and other sources, so shifts in sentiment and unhappy customers surfaced late.",
       action:
         "Brought the feedback together, cleaned and structured the text, and partnered with an ML engineer to compare two approaches: TF-IDF, which weights individual words, and pretrained text embeddings, which capture what a whole comment means. Embeddings read tone, slang and context better, so they fed a logistic regression model that labeled feedback positive, negative or neutral. He also built a self-service dashboard where teams could track sentiment over time, drill into recurring themes and read the comments behind a trend.",
       result:
-        "84% classification accuracy, 40% less manual feedback review, and at-risk accounts identified earlier.",
+        "Customer comments that needed attention were flagged with 84% accuracy, and manual feedback review dropped by 40%.",
       tags: ["NLP", "Text embeddings", "Model evaluation", "Self-service dashboards"],
       ask: "How did the sentiment model work?",
       keywords: ["sentiment model", "sentiment analysis", "sentiment", "classifier", "classification", "NLP", "TF-IDF", "embeddings", "logistic regression", "machine learning", "ML engineer", "feedback", "survey comments", "social media", "positive", "negative", "neutral", "tone", "slang", "themes", "trends", "self-service dashboard"],
-    },
-  },
-  {
-    id: "offshore-teams",
-    metric: "97%",
-    unit: "of client requests delivered on time (SLA)",
-    story:
-      "Led two offshore teams of 6+ analysts and engineers across concurrent enterprise engagements.",
-    source: "Medallia",
-    detail: {
-      challenge:
-        "A steady stream of ad hoc requests from many clients at once, handled by two offshore teams of analysts and engineers.",
-      action:
-        "Made sure every request was acknowledged and routed, tracked work across the teams on a shared dashboard, and ran daily stand-ups to follow up and bring in subject-matter experts when needed.",
-      result: "97% SLA compliance across concurrent client engagements.",
-      tags: ["Team leadership", "Offshore delivery", "SLA management"],
-      ask: "How did he run the offshore teams?",
-      keywords: ["offshore teams", "offshore", "SLA", "97%", "stand-ups", "standups", "ad hoc requests", "team leadership", "managed", "teams", "requests"],
     },
   },
 ];
@@ -150,11 +132,11 @@ export const SITE_HIGHLIGHTS: SiteHighlight[] = [
 export const SITE_ABOUT_CARDS = [
   {
     label: "Lately",
-    text: "It started with wanting stronger software engineering fundamentals. That grew into curiosity about what's really happening under the hood of applied AI. So I took what I learned from programming coursework and turned it into my own projects. AI helps me move faster, but I test everything, make sure I understand what it's doing, and keep the judgment calls my own. Now I keep learning the same way, by building.",
+    text: "I wanted stronger software engineering fundamentals, and I got curious about how applied AI really works. After some programming coursework, I started building my own projects. I use AI to move faster, but I test what it writes and make sure I understand it before I keep it.",
   },
   {
     label: "What's next for me",
-    text: "Putting what I've been learning to work on real problems. Understanding what people need is still where I start. What's new is how much more I can do from there myself: prototype an idea quickly, test it until it holds up, and explain clearly how it works. I'm excited to keep growing that.",
+    text: "I'm looking for a role that keeps me close to both the clients and the technical work. I still start by figuring out what people need. What's changed is that I can now build a working first version myself instead of stopping at the spec.",
   },
 ] as const;
 
@@ -174,23 +156,31 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Senior Technical Consultant, Professional Services",
     location: "Remote - CA",
     summary:
-      "Led enterprise CX platform implementations for Fortune 100 clients, working directly with stakeholders to understand what they needed and building the platform around it.",
+      "Implemented Medallia's customer experience platform for Fortune 100 clients, and stayed their go-to person for years after launch.",
     bullets: [
       {
-        lead: "Full lifecycle delivery.",
-        body: "Owned discovery, solution design, platform configuration, data integration, custom workflows, UAT, and launch.",
+        lead: "Implementations.",
+        body: "Owned each project from the REST API and SFTP integrations through QA, UAT and launch.",
       },
       {
-        lead: "Applied AI.",
-        body: "Built an AI-assisted sentiment classification model (84% accuracy) that reduced manual feedback review by 40% and helped surface at-risk accounts earlier.",
+        lead: "SSO and permissions.",
+        body: "Set up SSO and role-based access across complex client org charts, so each of the 2,000+ users per account saw the data for their role.",
       },
       {
-        lead: "Team leadership.",
-        body: "Managed two offshore teams across concurrent engagements while maintaining 97% SLA compliance.",
+        lead: "Sentiment model.",
+        body: "Helped replace word-based scoring with a context-aware model that flagged customer comments needing attention with 84% accuracy and cut manual review by 40%.",
       },
       {
-        lead: "Reporting at scale.",
-        body: "Built and maintained 60+ Power BI dashboards with automated daily reporting for 2,000+ users per account.",
+        lead: "AI-assisted refactoring.",
+        body: "Used AI to refactor old custom modules that had slowed down as client data grew. Load times came back down and development sped up, with unit tests confirming every client feature still worked.",
+      },
+      {
+        lead: "Dashboards.",
+        body: "Built and maintained 100+ Medallia, Tableau and Power BI dashboards that refreshed automatically every day.",
+      },
+      {
+        lead: "Mentorship.",
+        body: "Mentored new consultants and offshore analysts, and built reusable templates that made each implementation smoother than the last.",
       },
     ],
   },
@@ -198,14 +188,10 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     dates: "September 2017 – December 2020",
     company: "Marathon Petroleum",
     title: "Senior Business Analyst",
-    location: "Remote / Oakland - CA",
+    location: "Hybrid / Oakland - CA",
     summary:
-      "Worked on site at a California refinery, partnering with engineering, compliance, and operations on technical solutions and reporting.",
+      "Built reporting and tools for a California refinery, working with its engineering, compliance and operations teams to keep the site in compliance.",
     bullets: [
-      {
-        lead: "Operational tools.",
-        body: "Delivered web-based tools that reduced compliance penalties by $250K annually.",
-      },
       {
         lead: "Predictive maintenance.",
         body: "Led predictive maintenance using OSI PI sensor data, improving safety and generating multimillion-dollar savings in reduced downtime.",
@@ -213,6 +199,10 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
       {
         lead: "Workforce compliance.",
         body: "Built an application used by up to 750 craft workers and contractors that helped avoid $500K+ in overtime penalties over two years.",
+      },
+      {
+        lead: "Self-service reporting.",
+        body: "Trained refinery engineers to build their own calculated PI nodes for ad hoc reporting, replacing one-on-one requests to analysts.",
       },
     ],
   },
@@ -222,11 +212,11 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Infrastructure Quality Engineer",
     location: "San Francisco - CA",
     summary:
-      "Validated and maintained enterprise trading platforms, integrating third-party financial systems and real-time market data.",
+      "Tested and maintained enterprise trading platforms and the third-party market data feeds they depended on.",
     bullets: [
       {
         lead: "Market data integrations.",
-        body: "Led validation of Bloomberg and Reuters interfaces for accurate data flow into trading platforms.",
+        body: "Led validation and integration of the Bloomberg and Reuters interfaces.",
       },
       {
         lead: "Test automation.",
@@ -244,7 +234,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     title: "Associate Consultant / Data Analyst Intern",
     location: "San Jose - CA",
     summary:
-      "International BI program focused on data architecture, ETL, and visualization.",
+      "Selected for an international Business Intelligence training program in India covering data architecture, ETL, and visualization.",
     bullets: [
       {
         lead: "ETL and models.",

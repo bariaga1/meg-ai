@@ -6,20 +6,21 @@ San Jose, CA | omegabariagaber@gmail.com | LinkedIn: https://www.linkedin.com/in
 
 ## Career Highlights
 - Delivered 25+ implementation projects across Fortune 100 accounts at Medallia, from discovery and data integration through launch, consistently on time or ahead of schedule
-- Rescued two at-risk enterprise accounts, lifting client NPS by 25+ points through reliable delivery and proactive communication, helping secure $5M+ in renewals
-- Built end-to-end CX data pipelines that turned 10M+ raw customer records into real-time dashboards, closed-loop alerts, and CRM integrations
+- Rescued two at-risk enterprise accounts, lifting client NPS by 25+ points by fixing what was broken and keeping their leaders in the loop, helping secure $5M+ in renewals
+- Built end-to-end CX data pipelines that turned 10M+ raw customer records into real-time dashboards, customer alerts, and CRM integrations
 - Led predictive maintenance at Marathon Petroleum using OSI PI sensor data, improving safety and generating multimillion-dollar savings in reduced downtime, featured in the company-wide quarterly roundtable
-- Built a workforce compliance application used by up to 750 union craft workers and contractors, checking skill levels and hours before job sign-up to prevent overtime violations and save $500K+ in penalties over two years
+- Built a workforce compliance application at Marathon Petroleum used by up to 750 union craft workers and contractors, checking skill levels and hours before job sign-up to prevent overtime violations and save $500K+ in penalties over two years
 
 ## Summary
-Technical implementation leader with 10+ years across enterprise software delivery, building for Fortune 100 clients from discovery through launch, working directly with customers to turn business needs into data integrations and platform configurations, and partnering with Product and Engineering to resolve technical gaps along the way. Deepening Python and software development skills through hands-on projects, using AI to speed up planning, development, and testing while reviewing and validating everything, and staying hands-on with data, integrations, and automation.
+Technical implementation leader with 10+ years across enterprise SaaS delivery, business analysis, and QA. Does his best work alongside customers, turning their needs into solutions and understanding how things work under the hood. Lately doing more hands-on coding with AI, building faster without cutting corners. Looking for a role that keeps him close to both the technical work and the clients who use it.
 
 ## Current Status
 Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. Since October 2025 he has been building applied AI projects full-time: CareerOS, Storefront Studio, and Can I Park Here?. He is open to new roles in technical implementation, applied AI, and data integration. Availability: immediately.
 
 ## Technical Skills
 - Programming & Development: Python, SQL, JavaScript, TypeScript, Node.js, HTML/CSS
-- Data Engineering & Integration: REST APIs, JSON, Data Mapping & Transformation, ETL, Data Validation, Postman, Informatica
+- Data Engineering & Integration: REST APIs, SFTP, JSON, XML, Data Mapping & Transformation, ETL, Data Validation, Postman, Informatica
+- Security & Access: SSO, SAML, Role-Based Access Control (RBAC)
 - Analytics & Business Intelligence: Tableau, Power BI, Google Analytics, SAP BusinessObjects
 - AI & Automation: n8n workflows, LLM API integration, agent context design, output validation, human approval gates
 - AI-Assisted Development: Claude, Cursor, Codex CLI, GitHub Copilot, ChatGPT
@@ -29,46 +30,49 @@ Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. 
 ## Professional Experience
 
 ### Senior Technical Consultant, Professional Services — Medallia (July 2021 – October 2025, Remote - CA)
-Pitch: Led Fortune 100 CX platform implementations end to end, delivering 25+ on time or ahead of schedule and helping secure $5M+ in renewals by turning around two at-risk accounts.
+Pitch: Led Fortune 100 CX platform implementations end to end and became the person clients relied on to get things right, delivering 25+ on time or ahead of schedule and helping secure $5M+ in renewals by turning around two at-risk accounts.
 Top impact:
-- Rescued two at-risk enterprise accounts, lifting client NPS by 25+ points through reliable delivery and proactive communication, helping secure $5M+ in renewals
-- Delivered 25+ implementation projects across Fortune 100 accounts, owning the full lifecycle (discovery, solution design, platform configuration, data integration, custom workflows, UAT, and launch), consistently on time or ahead of schedule
-- Built end-to-end CX data pipelines that turned 10M+ raw customer records into real-time dashboards, closed-loop alerts, and CRM integrations
+- Rescued two at-risk enterprise accounts, lifting client NPS by 25+ points by fixing what was broken and keeping their leaders in the loop, helping secure $5M+ in renewals
+- Delivered 25+ implementation projects across Fortune 100 accounts, owning the full lifecycle from REST API and SFTP integrations to real-time customer alerts, through QA, UAT, and launch, consistently on time or ahead of schedule
+- Built end-to-end CX data pipelines that turned 10M+ raw customer records into real-time dashboards, customer alerts, and CRM integrations
 Supporting detail:
-- Developed an AI-assisted sentiment classification model (84% accuracy) that reduced manual feedback review by 40% and helped Customer Success identify at-risk accounts earlier
-- Managed two offshore teams (6+ analysts and engineers) across concurrent client engagements while maintaining 97% SLA compliance
-- Built and maintained 60+ Power BI dashboards with automated daily reporting, supporting 2,000+ users per account across global organizations with real-time visibility into CX performance
-- Ran discovery and requirements sessions with enterprise stakeholders and built the Medallia solution from what came out of them
-- Customized the platform to fit each customer's operating model and worked with Product and Engineering to close technical gaps
-- Trained customers on new platform features and kept supporting them afterward, so they got value sooner
+- Helped build a context-aware sentiment model to replace word-based scoring, flagging customer comments that needed attention with 84% accuracy and cutting manual review by 40%
+- Ran discovery with enterprise stakeholders and turned their needs into solution designs and technical specs, bringing in Product and Engineering when the platform needed more
+- Configured SSO and role-based access across complex client org hierarchies, so 2,000+ users per account each saw the data relevant to their role
+- Built and maintained 100+ dashboards across Medallia, Tableau, and Power BI with automated daily reporting, so global teams could see how customers felt as it happened
+- Used AI to refactor aging custom modules that had slowed as client data grew, getting load times back down and cutting development time, with unit tests to keep every client feature working
+- Partnered with project leads and senior executives on program roadmaps that expanded each client's use of the platform well after launch
+- Mentored new consultants and offshore analysts, and built reusable templates that made each implementation smoother than the last
 
-### Senior Business Analyst — Marathon Petroleum (September 2017 – December 2020, Remote/Oakland - CA)
-Pitch: Embedded at a California refinery, built the analytics and tools that kept operations safe and compliant, from predictive maintenance with multimillion-dollar downtime savings to a workforce compliance app that avoided $500K+ in penalties.
+### Senior Business Analyst — Marathon Petroleum (September 2017 – December 2020, Hybrid/Oakland - CA)
+Pitch: Partnered with a California refinery's engineering, compliance, and operations teams to build the analytics and tools that kept operations safe and compliant, from predictive maintenance with multimillion-dollar downtime savings to a workforce compliance app that avoided $500K+ in penalties.
 Top impact:
 - Led predictive maintenance using OSI PI sensor data, improving safety and generating multimillion-dollar savings in reduced downtime, featured in the company-wide quarterly roundtable
 - Delivered web-based compliance tools, including a workforce sign-up application used by up to 750 union craft workers and contractors that checked skill levels and hours before job sign-up, reducing overtime compliance penalties by $250K annually ($500K+ over two years)
 Supporting detail:
 - Designed and deployed Power BI dashboards tracking environmental and operational KPIs across California facilities, improving visibility and streamlining compliance reporting
-- Defined and validated environmental and operational metrics with engineering and operations teams, ensuring reporting accuracy and audit readiness
-- Led migrations off legacy systems, which made reporting more reliable and got more site teams using it
-- Partnered on site with engineering, compliance, and operations to keep technical solutions and reporting aligned with regulatory priorities
+- Worked with site engineers to define and validate environmental and operational metrics, so every report held up in an audit
+- Trained refinery engineers to build their own calculated PI nodes for ad hoc reporting, replacing one-on-one requests to analysts
+- Led migrations off legacy systems, making reporting more reliable and increasing adoption across site teams
+- Partnered with refinery engineering, compliance, and operations teams to build the reporting and tools that kept a California refinery aligned with regulatory priorities
 
 ### Infrastructure Quality Engineer — Nasdaq/Calypso (February 2015 – August 2017, San Francisco - CA)
 Pitch: Kept enterprise trading platforms and real-time market data reliable, earning a promotion from Front Office QA to the Infrastructure team within six months.
 Top impact:
 - Promoted within six months to the Infrastructure team responsible for stable integration of external market data into trading platforms
 - Increased automation coverage using behavior-driven testing (BDD), reducing regression defects by ~30% and improving release quality
-- Led validation and integration of interfaces with Bloomberg and Reuters, ensuring accurate data flow and consistent platform performance
+- Led validation and integration of Bloomberg and Reuters interfaces, the feeds traders relied on every day
 Supporting detail:
-- Developed automated test strategies and scripts in partnership with Product and Engineering to support reliable releases
-- Front Office QA (July 2014 – January 2015): validated front office trading workflows across order management, pricing, and risk modules, from trade capture through P&L calculations
+- Validated and maintained enterprise trading platforms and integrated third-party financial systems so market data flowed in accurately and on time
+- Wrote automated test strategies and scripts with Product and Engineering so releases went out clean
+- Front Office QA at Nasdaq/Calypso (July 2014 – January 2015, San Francisco - CA): validated front office trading workflows across order management, pricing, and risk modules, from trade capture through P&L calculations
 - Partnered with traders, product managers, and developers to turn requirements into test scenarios for complex financial instruments, and used SQL to reconcile trade data and validate pricing logic
 - Ran regression, functional, and UAT testing on new releases and caught high-impact defects before they reached production
 
 ### Associate Consultant/Data Analyst (Intern) — Saama (January 2014 – June 2014, San Jose - CA)
-Pitch: Selected for an international Business Intelligence program and built end-to-end reporting, from data models through dashboards.
+Pitch: Selected for an international Business Intelligence training program and built end-to-end reporting, from data models through dashboards.
 Top impact:
-- Selected for an international Business Intelligence program in India, training on data architecture, ETL, and visualization tools
+- Selected for an international Business Intelligence training program in India covering data architecture, ETL, and visualization, then applied it to building end-to-end reporting solutions
 - Designed relational data models and ETL pipelines using Informatica to consolidate structured data sources
 Supporting detail:
 - Built interactive Tableau dashboards and semantic reporting layers in SAP BusinessObjects for self-service reporting
@@ -88,7 +92,7 @@ Supporting detail:
 - Connected the intake flow to an n8n workflow through a webhook, where an AI agent reviews the client context and proposes an approach for the user to approve before anything moves forward
 
 ## Core Competencies (strengths)
-Client-Facing Consulting · Requirements Gathering & Analysis · Enterprise SaaS Implementations · Stakeholder Management · Cross-Functional Collaboration · Analytics Strategy & Insights · Offshore Team Leadership
+Client-Facing Consulting · Requirements Gathering & Analysis · Enterprise SaaS Implementations · Stakeholder Management · Cross-Functional Collaboration · Analytics Strategy & Insights · Offshore Team Mentorship
 
 ## Certifications
 Medallia Product Certification · Google Project Management Certificate · Agile Project Management Certification · Lean Six Sigma Yellow Belt

@@ -267,7 +267,7 @@ export function retrieveResumeContext(
     .filter((h) => (wantContact ? true : h.id !== "header"));
   const ranked = searched.filter((h) => !isStoryChunk(h)).slice(0, 10);
 
-  // A question about one highlight ("how did he run the offshore teams?"):
+  // A question about one highlight ("how did the sentiment model work?"):
   // answer from its story and the job it happened in, nothing else. Broad
   // questions keep their own sections and leave the stories out.
   const broad =

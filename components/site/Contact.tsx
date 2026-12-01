@@ -11,8 +11,8 @@ export function Contact() {
               Get in touch<span className="text-[var(--orange)]">.</span>
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-[var(--ink-soft)]">
-              Recruiters and collaborators can reach me directly. I&apos;d love
-              to hear from you.
+              Email is the fastest way to reach me. I&apos;m open to new roles
+              and can start right away.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={`mailto:${SITE_EMAIL}`} className="retro-btn retro-btn--primary">

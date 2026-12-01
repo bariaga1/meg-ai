@@ -168,7 +168,11 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
       },
       {
         lead: "Applied AI.",
-        body: "Helped build a context-aware sentiment model that replaced word-based scoring, reaching 84% accuracy and cutting manual review by 40%. Used AI to refactor aging custom modules, with unit tests to keep every client feature working.",
+        body: "Helped build a context-aware sentiment model that replaced word-based scoring, reaching 84% accuracy, cutting manual review by 40%, and flagging at-risk accounts earlier.",
+      },
+      {
+        lead: "AI-assisted refactoring.",
+        body: "Used AI to refactor aging custom modules that had slowed as client data grew, getting load times back down and cutting development time, with unit tests to keep every client feature working.",
       },
       {
         lead: "Reporting at scale.",

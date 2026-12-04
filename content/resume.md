@@ -15,7 +15,7 @@ San Jose, CA | omegabariagaber@gmail.com | LinkedIn: https://www.linkedin.com/in
 Technical implementation leader with 10+ years across enterprise SaaS delivery, business analysis, and QA. Does his best work alongside customers, turning their needs into solutions and understanding how things work under the hood. Lately doing more hands-on coding with AI, building faster without cutting corners. Looking for a role that keeps him close to both the technical work and the clients who use it.
 
 ## Current Status
-Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. Since October 2025 he has been building applied AI projects full-time: CareerOS, Walk-In (formerly Storefront Studio), and Can I Park Here?. He is open to new roles in technical implementation, applied AI, and data integration. Availability: immediately.
+Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. Since October 2025 he has been building applied AI projects full-time: Walk-In (formerly Storefront Studio), Can I Park Here?, and CareerOS. He is open to new roles in technical implementation, applied AI, and data integration. Availability: immediately.
 
 ## Technical Skills
 - Programming & Development: Python, SQL, JavaScript, TypeScript, Node.js, HTML/CSS
@@ -79,6 +79,10 @@ Supporting detail:
 
 ## Independent Projects (AI & Applied Development) — October 2025 – Present
 
+### Walk-In (formerly Storefront Studio) | AI Consulting Intake (Next.js, TypeScript, Vercel AI SDK, GitHub API, Resend)
+- Built and launched walkin.itsomega.com, where small business owners describe a problem in plain words; an LLM reads each note and drafts a short plan with options, or points them to book a call when the ask is unclear
+- Saved each inquiry as a markdown folder in a private GitHub repo using the Git Data API instead of a database, with Resend email alerts, and I review every plan before meeting the client
+
 ### Can I Park Here? | Mobile OCR & Parking Rule Engine (React Native, Expo, TypeScript, OCR API)
 - Built a cross platform app, tested on device, that reads parking signs with cloud OCR and shows whether parking is allowed, restricted, or uncertain right now
 - Paired cloud OCR extraction with a deterministic TypeScript rule engine for 10+ sign types, including permit exceptions and wraparound day ranges, returning “uncertain” instead of guessing when a sign can’t be read reliably
@@ -86,10 +90,6 @@ Supporting detail:
 ### CareerOS | AI-Powered Job Search Tool (Next.js, TypeScript, OpenAI API, SQLite)
 - Built a full stack tool that pulls and normalizes listings from three job APIs, with multiple resume profiles that surface the best matches for each
 - Designed hybrid fit scoring: weighted rules for deterministic criteria, with GPT-4o-mini evaluating only the fuzzier judgment of how well a role matches
-
-### Walk-In (formerly Storefront Studio) | AI Consulting Intake (Next.js, TypeScript, Vercel AI SDK, GitHub API, Resend)
-- Built and launched walkin.itsomega.com, where small business owners describe a problem in plain words; an LLM reads each note and drafts a short plan with options, or points them to book a call when the ask is unclear
-- Saved each inquiry as a markdown folder in a private GitHub repo using the Git Data API instead of a database, with Resend email alerts, and I review every plan before meeting the client
 
 ## Core Competencies (strengths)
 Client-Facing Consulting · Requirements Gathering & Analysis · Enterprise SaaS Implementations · Stakeholder Management · Cross-Functional Collaboration · Analytics Strategy & Insights · Offshore Team Mentorship

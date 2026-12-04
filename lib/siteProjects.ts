@@ -15,6 +15,15 @@ export type SiteProject = {
 
 export const SITE_PROJECTS: SiteProject[] = [
   {
+    id: "walk-in",
+    title: "Walk-In",
+    blurb:
+      "My AI consulting intake for small businesses. An owner describes what's stuck in their own words; an LLM sorts it, drafts a plan with solution options when the ask is clear, and books a call when it isn't. A person reviews every plan.",
+    stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Resend"],
+    liveUrl: "https://walkin.itsomega.com",
+    liveLabel: "Visit site",
+  },
+  {
     id: "can-i-park-here",
     title: "Can I Park Here?",
     blurb:
@@ -29,14 +38,5 @@ export const SITE_PROJECTS: SiteProject[] = [
       "Pulls listings from three job APIs and scores each against my resume, with rules for the clear-cut checks and GPT-4o-mini for the judgment calls. Weak matches are dropped before any model call.",
     stack: ["Next.js", "TypeScript", "OpenAI", "SQLite"],
     status: "Personal use for now",
-  },
-  {
-    id: "walk-in",
-    title: "Walk-In",
-    blurb:
-      "My AI consulting intake for small businesses. An owner describes what's stuck in their own words; an LLM sorts it, drafts a plan with solution options when the ask is clear, and books a call when it isn't. A person reviews every plan.",
-    stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Resend"],
-    liveUrl: "https://walkin.itsomega.com",
-    liveLabel: "Visit site",
   },
 ];

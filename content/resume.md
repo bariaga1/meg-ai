@@ -15,7 +15,7 @@ San Jose, CA | omegabariagaber@gmail.com | LinkedIn: https://www.linkedin.com/in
 Technical implementation leader with 10+ years across enterprise SaaS delivery, business analysis, and QA. Does his best work alongside customers, turning their needs into solutions and understanding how things work under the hood. Lately doing more hands-on coding with AI, building faster without cutting corners. Looking for a role that keeps him close to both the technical work and the clients who use it.
 
 ## Current Status
-Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. Since October 2025 he has been building applied AI projects full-time: CareerOS, Storefront Studio, and Can I Park Here?. He is open to new roles in technical implementation, applied AI, and data integration. Availability: immediately.
+Omega's role at Medallia ended in October 2025 as part of company-wide layoffs. Since October 2025 he has been building applied AI projects full-time: CareerOS, Walk-In (formerly Storefront Studio), and Can I Park Here?. He is open to new roles in technical implementation, applied AI, and data integration. Availability: immediately.
 
 ## Technical Skills
 - Programming & Development: Python, SQL, JavaScript, TypeScript, Node.js, HTML/CSS
@@ -87,9 +87,9 @@ Supporting detail:
 - Built a full stack tool that pulls and normalizes listings from three job APIs, with multiple resume profiles that surface the best matches for each
 - Designed hybrid fit scoring: weighted rules for deterministic criteria, with GPT-4o-mini evaluating only the fuzzier judgment of how well a role matches
 
-### Storefront Studio | Client Intake Tool (Next.js, TypeScript, n8n, Docker, GitHub API, Resend)
-- Built an intake flow that validates small business inquiries and commits them as structured markdown context for downstream AI agent workflows
-- Connected the intake flow to an n8n workflow through a webhook, where an AI agent reviews the client context and proposes an approach for the user to approve before anything moves forward
+### Walk-In (formerly Storefront Studio) | AI Consulting Intake (Next.js, TypeScript, Vercel AI SDK, GitHub API, Resend)
+- Built and launched walkin.itsomega.com, where small business owners describe a problem in plain words; an LLM reads each note and drafts a short plan with options, or points them to book a call when the ask is unclear
+- Saved each inquiry as a markdown folder in a private GitHub repo using the Git Data API instead of a database, with Resend email alerts, and I review every plan before meeting the client
 
 ## Core Competencies (strengths)
 Client-Facing Consulting · Requirements Gathering & Analysis · Enterprise SaaS Implementations · Stakeholder Management · Cross-Functional Collaboration · Analytics Strategy & Insights · Offshore Team Mentorship

@@ -5,7 +5,7 @@ function ProjectAction({ project }: { project: SiteProject }) {
   if (href) {
     return (
       <a href={href} target="_blank" rel="noreferrer" className="retro-btn">
-        {project.liveUrl ? "Live demo →" : "GitHub →"}
+        {project.liveUrl ? `${project.liveLabel ?? "Live demo"} →` : "GitHub →"}
       </a>
     );
   }

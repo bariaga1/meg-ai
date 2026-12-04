@@ -174,7 +174,7 @@ export const GROUNDING_CASES: GroundingCase[] = [
     mustAppearInContext: [
       "Can I Park Here",
       "CareerOS",
-      "Storefront Studio",
+      "Walk-In",
     ],
   },
   {
@@ -187,11 +187,11 @@ export const GROUNDING_CASES: GroundingCase[] = [
       },
       {
         role: "assistant",
-        text: "Omega built Can I Park Here?, CareerOS, and Storefront Studio.",
+        text: "Omega built Can I Park Here?, CareerOS, and Walk-In.",
       },
     ],
     mustRetrieveIds: ["park", "careeros", "storefront"],
-    mustAppearInContext: ["Can I Park Here", "CareerOS", "Storefront Studio"],
+    mustAppearInContext: ["Can I Park Here", "CareerOS", "Walk-In"],
   },
   {
     id: "park-project",
@@ -233,19 +233,25 @@ export const GROUNDING_CASES: GroundingCase[] = [
     id: "storefront-studio",
     question: "What does Storefront Studio do?",
     mustRetrieveIds: ["storefront"],
-    mustAppearInContext: ["Storefront Studio", "n8n"],
+    mustAppearInContext: ["Walk-In", "triage"],
+  },
+  {
+    id: "walk-in",
+    question: "What is Walk-In?",
+    mustRetrieveIds: ["storefront"],
+    mustAppearInContext: ["walkin.itsomega.com", "Calendly"],
   },
   {
     id: "storefront-architecture",
     question: "How is Storefront Studio architected?",
     mustRetrieveIds: ["storefront"],
-    mustAppearInContext: ["CONTEXT.md", "Git Data API", "honeypot"],
+    mustAppearInContext: ["CONTEXT.md", "Git Data API", "honeypot", "plan.md"],
   },
   {
     id: "ai-projects",
     question: "Any AI projects I should know about?",
     mustRetrieveIds: ["careeros", "storefront", "park", "medallia"],
-    mustAppearInContext: ["CareerOS", "Storefront Studio", "Can I Park Here", "84%"],
+    mustAppearInContext: ["CareerOS", "Walk-In", "Can I Park Here", "84%"],
   },
   {
     id: "ai-related-work",
@@ -254,17 +260,17 @@ export const GROUNDING_CASES: GroundingCase[] = [
     mustAppearInContext: [
       "CareerOS",
       "GPT-4o-mini",
-      "Storefront Studio",
+      "Walk-In",
       "Can I Park Here",
       "84%",
-      "n8n",
+      "Vercel AI SDK",
     ],
   },
   {
     id: "ai-experience",
     question: "Tell me about your experience with AI",
     mustRetrieveIds: ["medallia", "careeros", "storefront", "park"],
-    mustAppearInContext: ["CareerOS", "Storefront Studio", "84%"],
+    mustAppearInContext: ["CareerOS", "Walk-In", "84%"],
   },
 
   // --- Skills / tools ---

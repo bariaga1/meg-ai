@@ -6,6 +6,8 @@ export type SiteProject = {
   blurb: string;
   stack: string[];
   liveUrl?: string;
+  /** Button text for `liveUrl`; defaults to "Live demo". */
+  liveLabel?: string;
   githubUrl?: string;
   /** Shown instead of a link when there's nothing public yet. */
   status?: string;
@@ -29,11 +31,12 @@ export const SITE_PROJECTS: SiteProject[] = [
     status: "Personal use for now",
   },
   {
-    id: "storefront-studio",
-    title: "Storefront Studio",
+    id: "walk-in",
+    title: "Walk-In",
     blurb:
-      "Turns small-business inquiries into a structured client folder. An n8n workflow drafts the first reply with OpenAI, and nothing goes out until a person approves it.",
-    stack: ["Next.js", "TypeScript", "n8n", "Docker"],
-    status: "In testing · out soon!",
+      "My AI consulting intake for small businesses. An owner describes what's stuck in their own words; an LLM sorts it, drafts a plan with solution options when the ask is clear, and books a call when it isn't. A person reviews every plan.",
+    stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Resend"],
+    liveUrl: "https://walkin.itsomega.com",
+    liveLabel: "Visit site",
   },
 ];

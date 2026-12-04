@@ -9,7 +9,7 @@ function getIndex(): Bm25Index {
 }
 
 const PROJECT_HINT =
-  /\b(project|projects|independent|portfolio|built|side\s*project|can\s*i\s*park|careeros|storefront)\b/i;
+  /\b(project|projects|independent|portfolio|built|side\s*project|can\s*i\s*park|careeros|storefront|walk-?\s?in)\b/i;
 
 const ROLE_HINT =
   /\b(role|roles|job|jobs|employer|employers|experience|career|worked|work\s+history|companies|company|positions?)\b/i;
@@ -37,7 +37,7 @@ const AI_WORK_HINT =
 
 const AI_TOOL_HINT = /\b(coding tools|ai tools|cursor|claude|copilot|chatgpt)\b/i;
 
-const NAMED_PROJECT_HINT = /\b(can\s*i\s*park|park here|careeros|storefront)\b/i;
+const NAMED_PROJECT_HINT = /\b(can\s*i\s*park|park here|careeros|storefront|walk-?\s?in)\b/i;
 
 const SENTIMENT_HINT = /\bsentiment\b/i;
 
@@ -72,7 +72,7 @@ const PERSONAL_HINT =
 
 /** A named employer, project or topic: a precise question, not an overview. */
 const SPECIFIC_HINT =
-  /\b(medallia|marathon|nasdaq|calypso|saama|park\s+here|careeros|storefront|sentiment|power\s*bi|tableau|python|sql)\b/i;
+  /\b(medallia|marathon|nasdaq|calypso|saama|park\s+here|careeros|storefront|walk-?\s?in|sentiment|power\s*bi|tableau|python|sql)\b/i;
 
 export type HistoryTurn = { role: "user" | "assistant"; text: string };
 
@@ -134,7 +134,7 @@ export function retrievalQuery(message: string, history: HistoryTurn[] = []): st
 
 function allProjectChunks(): RankedChunk[] {
   return getIndex()
-    .search("independent projects Can I Park Here CareerOS Storefront Studio", 12)
+    .search("independent projects Can I Park Here CareerOS Walk-In Storefront Studio", 12)
     .filter(isProjectChunk);
 }
 
@@ -212,7 +212,7 @@ export function retrieveResumeContext(
   const acrossRoles = ACROSS_ROLES_HINT.test(query) || ACROSS_ROLES_HINT.test(searchQuery);
   const wantEducation = EDUCATION_HINT.test(query);
   const priorTalkedProjects = history.some(
-    (t) => PROJECT_HINT.test(t.text) || /park here|careeros|storefront/i.test(t.text),
+    (t) => PROJECT_HINT.test(t.text) || /park here|careeros|storefront|\bwalk-?\s?in\b/i.test(t.text),
   );
   const priorTalkedRoles = history.some(
     (t) =>

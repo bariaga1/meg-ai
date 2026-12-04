@@ -350,7 +350,7 @@ export function retrieveResumeContext(
     prefer(allProjectChunks());
     prefer(
       index
-        .search("technical skills AI automation n8n LLM", 4)
+        .search("technical skills AI automation LLM API integration", 4)
         .filter((h) => h.id === "technical-skills"),
     );
   } else if (askedProjects) {

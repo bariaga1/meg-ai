@@ -194,7 +194,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
     bullets: [
       {
         lead: "Predictive maintenance.",
-        body: "Led predictive maintenance using OSI PI sensor data, improving safety and generating multimillion-dollar savings in reduced downtime.",
+        body: "Led predictive maintenance using OSI PI sensor data, which improved safety and saved millions in downtime.",
       },
       {
         lead: "Workforce compliance.",
@@ -202,7 +202,7 @@ export const SITE_EXPERIENCE: ExperienceRole[] = [
       },
       {
         lead: "Self-service reporting.",
-        body: "Trained refinery engineers to build their own calculated PI nodes for ad hoc reporting, replacing one-on-one requests to analysts.",
+        body: "Led OSI PI trainings and one-on-one sessions that taught site engineers to set up their own live data feeds from refinery instruments and build calculations on top of them.",
       },
     ],
   },

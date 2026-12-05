@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/site/CountUp";
 import { SITE_HIGHLIGHTS } from "@/lib/siteContent";
+import { RevealWords } from "@/components/site/RevealWords";
 
 /** Box colours in order; the first box is the large feature. */
 const TONES = ["tone-pine", "tone-coral", "tone-sun", "tone-mint", "tone-card"];
@@ -98,7 +99,9 @@ export function Highlights({ onAskMeg }: { onAskMeg: (question: string, topic: s
     <section id="highlights" className="site-section section-dark scroll-mt-16">
       <div className="reveal site-wrap">
         <div className="section-head">
-          <h2>Career highlights</h2>
+          <h2>
+            <RevealWords text="Career highlights" />
+          </h2>
           <p>Open any box for the full story behind the number.</p>
         </div>
         <div className="highlight-grid mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

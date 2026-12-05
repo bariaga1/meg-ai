@@ -13,7 +13,7 @@ type HeroProps = {
 export function Hero({ onOpenMeg, sectionRef }: HeroProps) {
   const photoRef = useRef<HTMLDivElement>(null);
 
-  /** The photo leans toward the mouse while the picture inside drifts the other way. */
+  /** The photo leans a little toward the mouse. */
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const el = photoRef.current;
     if (!el || e.pointerType !== "mouse") return;
@@ -27,9 +27,9 @@ export function Hero({ onOpenMeg, sectionRef }: HeroProps) {
   };
 
   return (
-    <section ref={sectionRef} id="top" className="scroll-mt-20 pb-24 pt-14 sm:pt-20">
-      <div className="site-wrap grid items-center gap-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <div>
+    <section ref={sectionRef} id="top" className="scroll-mt-20 pt-14 sm:pt-20">
+      <div className="site-wrap grid items-center gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16">
+        <div className="md:pb-24">
           <h1 className="hero-title" aria-label="Omega Bariagaber">
             {["Omega", "Bariagaber"].map((word, i) => (
               <span key={word} className="hero-word" aria-hidden>
@@ -59,19 +59,19 @@ export function Hero({ onOpenMeg, sectionRef }: HeroProps) {
 
         <div
           ref={photoRef}
-          className="hero-photo"
+          className="hero-photo md:self-end"
           onPointerMove={onPointerMove}
           onPointerLeave={onPointerLeave}
         >
           <figure className="hero-photo__frame">
             <Image
-              src="/images/omega.jpg"
+              src="/images/omega-cutout.png"
               width={899}
               height={1200}
               priority
               sizes="(min-width: 768px) 352px, 74vw"
               alt="Omega smiling in a navy suit, white shirt and red tie"
-              className="hero-photo__img block h-auto w-full"
+              className="block h-auto w-full"
             />
           </figure>
         </div>

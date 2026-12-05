@@ -164,6 +164,13 @@ body {
   border-radius: 1rem;
 }
 
+/* Resume cards are frosted: the section's sage tone shows through. */
+.card.timeline__card {
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
 .lift {
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -182,6 +189,25 @@ body {
     animation: reveal linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 20%;
+  }
+}
+
+/* Section headings ink in word by word as they rise up the screen.
+   Without scroll-driven animation support they simply show at full ink. */
+.reveal-words__w {
+  display: inline-block;
+}
+@supports (animation-timeline: view()) {
+  .reveal-words__w {
+    animation: word-ink linear both;
+    animation-timeline: view();
+    animation-range: cover calc(8% + var(--i) * 5%) cover calc(26% + var(--i) * 5%);
+  }
+}
+@keyframes word-ink {
+  from {
+    opacity: 0.15;
+    translate: 0 0.3em;
   }
 }
 
@@ -318,50 +344,28 @@ body {
   }
 }
 
-/* Borderless headshot. It unmasks from the bottom on load, then leans
-   toward the mouse while the picture inside drifts the other way. */
+/* Minimal headshot: a cutout standing on the page, no frame or backdrop. It rises in on load and leans a little toward
+   the mouse. */
 .hero-photo {
   position: relative;
-  width: min(22rem, 74vw);
+  width: min(23rem, 78vw);
   margin-inline: auto;
 }
 
 .hero-photo__frame {
-  position: relative;
   margin: 0;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: var(--line);
-  translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 10px);
-  rotate: calc(var(--mx, 0) * 1.5deg);
+  translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 8px);
+  rotate: calc(var(--mx, 0) * 1.2deg);
+  transform-origin: 50% 100%;
   transition:
     translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
     rotate 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: photo-unmask 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: photo-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
 }
-@keyframes photo-unmask {
+@keyframes photo-rise {
   from {
-    clip-path: inset(100% 0 0 0 round 1.25rem);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 1.25rem);
-  }
-}
-
-.hero-photo__img {
-  scale: 1.04;
-  translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px);
-  transition:
-    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: photo-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
-}
-.hero-photo:hover .hero-photo__img {
-  scale: 1.08;
-}
-@keyframes photo-settle {
-  from {
-    scale: 1.2;
+    opacity: 0;
+    translate: 0 2rem;
   }
 }
 
@@ -795,6 +799,52 @@ body {
   }
 }
 
+/* The timeline draws itself: an ink line fills the dashed track as you
+   read down, and each dot pops in when the line reaches it. */
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline::after {
+      content: "";
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      left: 12.5rem;
+      width: 2px;
+      background: var(--ink);
+      transform-origin: top;
+      animation: timeline-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .timeline__item::before {
+      z-index: 1;
+      animation: dot-pop linear both;
+      animation-timeline: view();
+      animation-range: cover calc(50vh - 2rem) cover calc(50vh + 1.5rem);
+    }
+  }
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes dot-pop {
+  0% {
+    scale: 0.45;
+    background: var(--paper);
+  }
+  70% {
+    scale: 1.3;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
 .diamond {
   width: 0.45rem;
   height: 0.45rem;
@@ -957,6 +1007,55 @@ body {
   font-weight: 700;
   text-align: center;
   color: var(--ink);
+}
+
+/* On hover the mocks come alive: the browser's lines type in one after
+   another, and the phone cycles through its three parking answers. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .mock-line {
+    transform-origin: left;
+    animation: line-type 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .project-card:hover .mock-line:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .project-card:hover .mock-line:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .project-card:hover .mock-pill {
+    animation: pill-cycle 2.4s ease-in-out infinite both;
+  }
+  .project-card:hover .mock-pill--no {
+    animation-delay: 0.8s;
+  }
+  .project-card:hover .mock-pill--maybe {
+    animation-delay: 1.6s;
+  }
+}
+
+@keyframes line-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pill-cycle {
+  0%,
+  100% {
+    opacity: 0.4;
+    scale: 1;
+  }
+  8%,
+  30% {
+    opacity: 1;
+    scale: 1.08;
+    box-shadow: 0 0 0 1.5px var(--ink);
+  }
+  40% {
+    opacity: 0.4;
+    scale: 1;
+  }
 }
 
 .mock-pill--ok {
@@ -1788,7 +1887,6 @@ body {
   .site-meg-greet,
   .hero-word > span,
   .hero-photo__frame,
-  .hero-photo__img,
   .mock-window,
   .mock-phone,
   .marquee__track,
@@ -1796,6 +1894,7 @@ body {
   .site-nav,
   .fact-list > li,
   .reveal,
+  .reveal-words__w,
   .lift,
   .meg-band,
   .metric-tile__in,
@@ -1823,8 +1922,7 @@ body {
     transform: none;
   }
 
-  .hero-photo__frame,
-  .hero-photo__img {
+  .hero-photo__frame {
     translate: none !important;
   }
   .hero-photo__frame {

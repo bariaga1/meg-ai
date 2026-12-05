@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SpartanSticker } from "@/components/site/SpartanSticker";
 import { SITE_ABOUT_CARDS } from "@/lib/siteContent";
+import { RevealWords } from "@/components/site/RevealWords";
 
 /** Life outside work. */
 const FACTS = ["Sosa's dad", "Car tinkerer", "Speaks 3 languages"];
@@ -13,7 +14,9 @@ export function About() {
           <div className="md:order-2">
             <div className="section-head">
               <p className="section-kicker">About me</p>
-              <h2 className="mt-5">I&apos;ve always been curious how things work.</h2>
+              <h2 className="mt-5">
+                <RevealWords text="I've always been curious how things work." />
+              </h2>
             </div>
             <p className="prose-body mt-6 max-w-[36rem] text-[1.0625rem]">
               It&apos;s how I found myself gravitating toward tech. The most

@@ -1,4 +1,5 @@
 import { SITE_EMAIL, SITE_LINKEDIN, SITE_RESUME_PDF } from "@/lib/site";
+import { RevealWords } from "@/components/site/RevealWords";
 
 export function Contact() {
   return (
@@ -6,7 +7,9 @@ export function Contact() {
       <section id="contact" className="site-section section-dark scroll-mt-16 pb-20 pt-24">
         <div className="reveal site-wrap">
           <div className="section-head section-head--xl">
-            <h2>Get in touch.</h2>
+            <h2>
+              <RevealWords text="Get in touch." />
+            </h2>
             <p>
               Email is the fastest way to reach me. I&apos;m open to new roles and
               can start right away.

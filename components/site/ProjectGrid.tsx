@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { SITE_PROJECTS, type SiteProject } from "@/lib/siteProjects";
+import { RevealWords } from "@/components/site/RevealWords";
 
 const GITHUB_PROFILE = "https://github.com/bariaga1";
 
@@ -83,7 +84,9 @@ export function ProjectGrid() {
     <section id="work" className="site-section scroll-mt-16">
       <div className="site-wrap grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
         <div className="reveal section-head lg:sticky lg:top-28 lg:self-start">
-          <h2>Featured projects</h2>
+          <h2>
+            <RevealWords text="Featured projects" />
+          </h2>
           <p>
             What I&apos;ve been building since October 2025. Demos go up here as
             each one is hosted.

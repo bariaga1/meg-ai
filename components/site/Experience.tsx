@@ -1,5 +1,6 @@
 import { SITE_RESUME_PDF } from "@/lib/site";
 import { SITE_EXPERIENCE } from "@/lib/siteContent";
+import { RevealWords } from "@/components/site/RevealWords";
 
 export function Experience() {
   return (
@@ -7,7 +8,9 @@ export function Experience() {
       <div className="site-wrap">
         <div className="reveal section-head flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2>Experience</h2>
+            <h2>
+              <RevealWords text="Experience" />
+            </h2>
             <p>
               More than 10 years working across a variety of domains.
             </p>

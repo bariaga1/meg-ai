@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-meg-display",
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-});
-
-const sans = Manrope({
+const sans = Schibsted_Grotesk({
   variable: "--font-meg-sans",
   subsets: ["latin"],
 });
@@ -49,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${display.variable} ${sans.variable} antialiased font-[family-name:var(--font-meg-sans)]`}
+        className={`${sans.variable} antialiased font-[family-name:var(--font-meg-sans)]`}
       >
         {children}
       </body>

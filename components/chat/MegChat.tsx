@@ -63,9 +63,7 @@ export function MegChat({ chat }: { chat: MegChatState }) {
       <div className="flex shrink-0 items-center gap-2 px-4 pb-1 pt-3">
         <span className="meg-online-dot" aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[var(--teal)]">
-            Meg online
-          </p>
+          <p className="text-[13px] font-semibold text-[var(--ink)]">Online</p>
           <p className="truncate text-sm text-[var(--meg-ink-soft)]">
             Ask about roles, skills, or projects.
           </p>
@@ -122,7 +120,7 @@ export function MegChat({ chat }: { chat: MegChatState }) {
 
         <form
           onSubmit={onSubmit}
-          className="meg-composer mt-auto shrink-0 rounded-2xl p-2"
+          className="meg-composer mt-auto shrink-0 rounded-xl p-1.5"
         >
           <label htmlFor="meg-input" className="sr-only">
             Message Meg
@@ -146,7 +144,7 @@ export function MegChat({ chat }: { chat: MegChatState }) {
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="retro-btn retro-btn--primary mb-0.5 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn btn--primary btn--sm mb-1 mr-0.5 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Send
             </button>
@@ -161,7 +159,7 @@ export function MegChat({ chat }: { chat: MegChatState }) {
 
         <p className="mt-2 shrink-0 text-center text-[11px] text-[var(--meg-ink-soft)]">
           Answers come from the resume only. Phone is not shared.
-          {localMode ? " · Quick lookup mode (AI model not connected)." : null}
+          {localMode ? " Quick lookup mode: the AI model isn\u2019t connected." : null}
         </p>
       </div>
     </div>

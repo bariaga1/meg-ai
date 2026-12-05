@@ -1,23 +1,29 @@
-import { SITE_HIGHLIGHTS } from "@/lib/siteContent";
-
 /**
- * Highlights scroll past on an ink band. The list is rendered twice so the
- * loop is seamless; the copy is hidden from screen readers.
+ * Highlights scroll past on an ink band: a number and a few words on what
+ * it was. The full stories live in the highlight boxes. The list is rendered twice so the loop is
+ * seamless; the copy is hidden from screen readers.
  */
+const ITEMS = [
+  { metric: "$5M+", text: "in at-risk accounts renewed" },
+  { metric: "25+", text: "Fortune 100 launches" },
+  { metric: "10M+", text: "records feeding live dashboards" },
+  { metric: "$500K+", text: "in refinery penalties avoided" },
+  { metric: "40%", text: "less manual feedback review" },
+];
+
 export function Marquee() {
-  const items = SITE_HIGHLIGHTS.map((h) => ({ metric: h.metric, label: `${h.unit} · ${h.source}` }));
   return (
     <div className="marquee" role="region" aria-label="Career highlights">
       <div className="marquee__track">
         {[0, 1].map((copy) =>
-          items.map((item) => (
+          ITEMS.map((item) => (
             <span
               key={`${copy}-${item.metric}`}
               className="marquee__item"
               aria-hidden={copy === 1 ? true : undefined}
             >
-              <span className="display text-xl text-[var(--mustard)]">{item.metric}</span>
-              <span>{item.label}</span>
+              <span className="marquee__metric">{item.metric}</span>
+              <span>{item.text}</span>
               <span className="marquee__star" aria-hidden>
                 ✺
               </span>

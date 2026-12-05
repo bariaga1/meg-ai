@@ -14,17 +14,17 @@ import { ProjectGrid } from "@/components/site/ProjectGrid";
 import { SiteNav } from "@/components/site/SiteNav";
 
 /**
- * Page background per section, keyed by section id. All are pale warm
- * paper tones a few steps apart, so the shift is felt more than seen.
+ * Page background per section, keyed by section id. Soft tints of the
+ * palette a few steps apart, so the shift is felt more than seen.
  */
 const SECTION_TONES: Record<string, string> = {
-  top: "#f4ead6", // cream
-  about: "#f6e4d0", // peach
-  highlights: "#f3e7c6", // butter
-  resume: "#ede7d5", // oat
-  meg: "#e7e9d8", // sage, next to the teal card
-  work: "#f5e2d5", // blush
-  contact: "#f4ead6", // back to cream
+  top: "#f4f3ee", // stone
+  about: "#f8ede7", // blush
+  highlights: "#f7f0da", // butter (the section itself is dark)
+  work: "#f7ebe3", // peach
+  resume: "#edf1e8", // sage
+  meg: "#e6f0eb", // mint, next to the Meg band
+  contact: "#f4f3ee", // stone (the section itself is dark)
 };
 
 /** Fades the page background to the tone of whichever section crosses mid-screen. */
@@ -51,14 +51,14 @@ function useScrollTone(root: React.RefObject<HTMLElement | null>) {
   }, [root]);
 }
 
-/** True while the big hero Meg is on screen. Starts true so nothing flashes on load. */
+/** True while the hero is on screen. Starts true so nothing flashes on load. */
 function useInView(target: React.RefObject<HTMLElement | null>) {
   const [inView, setInView] = useState(true);
   useEffect(() => {
     const el = target.current;
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => setInView(entry?.isIntersecting ?? true), {
-      // Count her as gone once most of her has scrolled under the sticky nav.
+      // Count it as gone once most of it has scrolled under the sticky nav.
       threshold: 0.25,
     });
     io.observe(el);
@@ -72,14 +72,14 @@ export function SiteShell() {
   // Owned here, not in the panel, so closing Meg keeps the conversation.
   const chat = useMegChat();
   const shellRef = useRef<HTMLDivElement>(null);
-  const heroMegRef = useRef<HTMLDivElement>(null);
-  const heroMegVisible = useInView(heroMegRef);
+  const heroRef = useRef<HTMLElement>(null);
+  const heroVisible = useInView(heroRef);
 
   useScrollTone(shellRef);
 
   const openMeg = useCallback(() => setMegOpen(true), []);
   const closeMeg = useCallback(() => setMegOpen(false), []);
-  /** Opens Meg and sends a question for her, e.g. from a highlight box. */
+  /** Opens Meg and sends a question for her, e.g. from a highlight row. */
   const askMeg = (question: string, topic: string) => {
     setMegOpen(true);
     void chat.send(question, topic);
@@ -102,18 +102,20 @@ export function SiteShell() {
   return (
     <div ref={shellRef} className="site-shell min-h-[100dvh]">
       <SiteNav onOpenMeg={openMeg} />
-      <Hero onOpenMeg={openMeg} megMood={chat.mood} megRef={heroMegRef} />
-      <Marquee />
-      <About />
-      <Highlights onAskMeg={askMeg} />
-      <Experience />
-      <MegHighlight onOpen={openMeg} megMood={chat.mood} />
-      <ProjectGrid />
-      <Contact />
+      <main>
+        <Hero onOpenMeg={openMeg} sectionRef={heroRef} />
+        <Marquee />
+        <About />
+        <Highlights onAskMeg={askMeg} />
+        <ProjectGrid />
+        <Experience />
+        <MegHighlight onOpen={openMeg} megMood={chat.mood} />
+        <Contact />
+      </main>
       <MegPanel
         open={megOpen}
-        // One Meg on screen at a time: the corner Meg takes over once the hero Meg is gone.
-        showLauncher={!heroMegVisible}
+        // Meg says hello from the corner while the hero is on screen.
+        greet={heroVisible}
         chat={chat}
         onOpen={openMeg}
         onClose={closeMeg}

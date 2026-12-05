@@ -9,32 +9,29 @@ type MegHighlightProps = {
 
 export function MegHighlight({ onOpen, megMood }: MegHighlightProps) {
   return (
-    <section id="meg" className="site-section scroll-mt-20">
-      <div className="reveal mx-auto max-w-5xl">
+    <section id="meg" className="scroll-mt-16 pb-16">
+      <div className="site-wrap">
         <button
           type="button"
           onClick={onOpen}
-          className="site-meg-feature retro-lift group flex w-full flex-col gap-6 rounded-[1.75rem] px-6 py-7 text-left sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-9"
+          className="meg-band flex w-full flex-col gap-6 px-6 py-7 text-left sm:flex-row sm:items-center sm:justify-between sm:px-9"
         >
-          <div className="relative z-[1] flex min-w-0 items-start gap-5 sm:items-center">
+          <div className="flex min-w-0 items-center gap-5">
             <span className="hidden sm:block">
               <MegCharacter mood={megMood} trackPointer={false} className="meg--badge" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--mustard)]">
-                Always on · resume chat
-              </p>
-              <h2 className="display mt-2 text-3xl sm:text-5xl">Meet Meg</h2>
-              <p className="mt-2 max-w-xl text-[15px] leading-relaxed opacity-90">
+              <h2 className="text-[1.375rem] font-semibold tracking-[-0.015em] text-[var(--ink)]">
+                Have a question? Ask Meg.
+              </h2>
+              <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-[var(--ink-soft)]">
                 Meg has read my resume and project notes. Ask her about a role, a
-                skill, or any number on this page. If she doesn&apos;t know, she&apos;ll
-                give you my email.
+                skill, or any number on this page. If she doesn&apos;t know,
+                she&apos;ll give you my email.
               </p>
             </div>
           </div>
-          <span className="retro-btn retro-btn--mustard relative z-[1] shrink-0 self-start sm:self-center">
-            Start a chat →
-          </span>
+          <span className="btn btn--primary shrink-0 self-start sm:self-center">Start a chat</span>
         </button>
       </div>
     </section>

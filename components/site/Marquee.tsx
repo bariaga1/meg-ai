@@ -11,8 +11,8 @@ import { useEffect, useRef } from "react";
  */
 const ITEMS = [
   { metric: "$5M+", text: "in at-risk accounts renewed" },
-  { metric: "25+", text: "Fortune 100 launches" },
-  { metric: "10M+", text: "records feeding live dashboards" },
+  { metric: "25+", text: "Fortune 100 implementations launched" },
+  { metric: "10M+", text: "records through client data pipelines" },
   { metric: "$500K+", text: "in refinery penalties avoided" },
   { metric: "40%", text: "less manual feedback review" },
 ];

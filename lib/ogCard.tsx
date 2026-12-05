@@ -21,7 +21,7 @@ const BAND = 72;
 /** The first two highlights from the scrolling strip; three overflow the card. */
 const STATS = [
   { metric: "$5M+", text: "in at-risk accounts renewed" },
-  { metric: "25+", text: "Fortune 100 launches" },
+  { metric: "25+", text: "Fortune 100 implementations launched" },
 ];
 
 // Read once per server instance; none of these change per request.

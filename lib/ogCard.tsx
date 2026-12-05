@@ -1,151 +1,154 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { SITE_ROLE } from "@/lib/site";
 
 /** Shared link-preview card for opengraph-image and twitter-image. */
-export const OG_ALT = "Omega Bariagaber, Technical Implementation Leader. Portfolio and Meg, his resume chat.";
+export const OG_ALT =
+  "Omega Bariagaber, technical implementation leader in applied AI and data integration. Portfolio and Meg, his resume chat.";
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const INK = "#2a1a10";
-const INK_SOFT = "#6a5242";
-const PAPER = "#f4ead6";
-const ORANGE = "#b8481b";
-const ORANGE_BRIGHT = "#e0662a";
-const MUSTARD = "#e6a93a";
-const TEAL = "#1e5d58";
+// The site's palette (app/globals.css).
+const PAPER = "#f4f3ee";
+const INK = "#2a2622";
+const INK_SOFT = "#5c554e";
+const PINE = "#1f6f5c";
+const SUN = "#f2b93b";
+const CORAL = "#ec7b5f";
+const DARK = "#24211d";
+
+const BAND = 72;
+
+/** The first two highlights from the scrolling strip; three overflow the card. */
+const STATS = [
+  { metric: "$5M+", text: "in at-risk accounts renewed" },
+  { metric: "25+", text: "Fortune 100 launches" },
+];
 
 // Read once per server instance; none of these change per request.
-const photo = readFile(join(process.cwd(), "public/images/omega.jpg")).then(
-  (buf) => `data:image/jpeg;base64,${buf.toString("base64")}`,
+const photo = readFile(join(process.cwd(), "public/images/omega-cutout.png")).then(
+  (buf) => `data:image/png;base64,${buf.toString("base64")}`,
 );
 const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
-const fonts = Promise.all([
-  font("Fraunces-Bold.ttf"),
-  font("Manrope-Bold.ttf"),
-  font("Manrope-ExtraBold.ttf"),
-]);
+const fonts = Promise.all([font("SchibstedGrotesk-500.ttf"), font("SchibstedGrotesk-700.ttf")]);
 
 export async function renderOgCard() {
-  const [src, [fraunces, manropeBold, manropeExtra]] = await Promise.all([photo, fonts]);
+  const [src, [medium, bold]] = await Promise.all([photo, fonts]);
   return new ImageResponse(
     (
       <div
         style={{
+          position: "relative",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           background: PAPER,
           color: INK,
-          fontFamily: "Manrope",
+          fontFamily: "Schibsted Grotesk",
         }}
       >
-        <div style={{ display: "flex", height: 14 }}>
-          <div style={{ flex: 1, background: ORANGE }} />
-          <div style={{ flex: 1, background: ORANGE_BRIGHT }} />
-          <div style={{ flex: 1, background: MUSTARD }} />
-          <div style={{ flex: 1, background: TEAL }} />
-        </div>
-
         <div
           style={{
             flex: 1,
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            flexDirection: "column",
+            justifyContent: "center",
             padding: "0 80px",
+            maxWidth: 760,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 800,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: ORANGE,
-              }}
-            >
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ display: "flex", width: 44, height: 13, borderRadius: 999, overflow: "hidden" }}>
+              <div style={{ flex: 1, background: CORAL }} />
+              <div style={{ flex: 1, background: SUN }} />
+              <div style={{ flex: 1, background: PINE }} />
+            </div>
+            <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>
               Portfolio
             </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                marginTop: 18,
-                fontFamily: "Fraunces",
-                fontSize: 88,
-                fontWeight: 700,
-                lineHeight: 1,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              <span>Omega</span>
-              <span>Bariagaber</span>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                marginTop: 26,
-                fontSize: 30,
-                fontWeight: 700,
-                lineHeight: 1.3,
-              }}
-            >
-              {/* One part per line instead of wrapping mid-phrase at the "|". */}
-              {SITE_ROLE.split(" | ").map((part) => (
-                <span key={part}>{part}</span>
-              ))}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                marginTop: 36,
-                alignSelf: "flex-start",
-                border: `3px solid ${INK}`,
-                borderRadius: 999,
-                padding: "10px 24px",
-                background: MUSTARD,
-                fontSize: 24,
-                fontWeight: 800,
-                boxShadow: `4px 4px 0 ${INK}`,
-              }}
-            >
-              Ask Meg about my work →
-            </div>
           </div>
-
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
-              padding: "14px 14px 0",
-              background: "#fffaf0",
-              border: `3px solid ${INK}`,
-              boxShadow: `8px 8px 0 ${INK}`,
-              transform: "rotate(2.5deg)",
+              marginTop: 22,
+              fontSize: 100,
+              fontWeight: 700,
+              lineHeight: 0.98,
+              letterSpacing: "-0.035em",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
-            <img src={src} width={300} height={400} alt="" style={{ objectFit: "cover" }} />
-            <div style={{ padding: "12px 0 16px", fontSize: 22, fontWeight: 800, color: INK_SOFT }}>
-              Omega
-            </div>
+            <span>Omega</span>
+            <span>Bariagaber</span>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 26,
+              fontSize: 32,
+              fontWeight: 500,
+              lineHeight: 1.3,
+              letterSpacing: "-0.015em",
+              color: INK_SOFT,
+              maxWidth: 600,
+            }}
+          >
+            Technical implementation leader in applied AI and data integration.
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 34,
+              alignSelf: "flex-start",
+              borderRadius: 10,
+              padding: "12px 24px",
+              background: PINE,
+              color: "#fff",
+              fontSize: 24,
+              fontWeight: 700,
+            }}
+          >
+            Ask Meg about my work
           </div>
         </div>
+
+        <div
+          style={{
+            height: BAND,
+            display: "flex",
+            alignItems: "center",
+            gap: 56,
+            padding: "0 80px",
+            background: DARK,
+            color: "#f4f1ea",
+            fontSize: 22,
+            fontWeight: 500,
+          }}
+        >
+          {STATS.map((stat) => (
+            <div key={stat.metric} style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+              <span style={{ color: SUN, fontSize: 28, fontWeight: 700 }}>{stat.metric}</span>
+              <span>{stat.text}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* The cutout stands on the dark band, as in the hero. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
+        <img
+          src={src}
+          width={390}
+          height={520}
+          alt=""
+          style={{ position: "absolute", right: 70, bottom: BAND }}
+        />
       </div>
     ),
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Fraunces", data: fraunces, weight: 700, style: "normal" },
-        { name: "Manrope", data: manropeBold, weight: 700, style: "normal" },
-        { name: "Manrope", data: manropeExtra, weight: 800, style: "normal" },
+        { name: "Schibsted Grotesk", data: medium, weight: 500, style: "normal" },
+        { name: "Schibsted Grotesk", data: bold, weight: 700, style: "normal" },
       ],
     },
   );

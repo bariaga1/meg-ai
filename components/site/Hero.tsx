@@ -1,81 +1,79 @@
 "use client";
 
-import type { RefObject } from "react";
-import { MegCharacter, type MegMood } from "@/components/chat/MegCharacter";
-import { SITE_LINKEDIN, SITE_RESUME_PDF, SITE_ROLE } from "@/lib/site";
+import Image from "next/image";
+import { useRef, type PointerEvent, type RefObject } from "react";
+import { SITE_LINKEDIN, SITE_RESUME_PDF } from "@/lib/site";
 
 type HeroProps = {
   onOpenMeg: () => void;
-  megMood: MegMood;
-  /** Lets the shell know when this big Meg scrolls out of view. */
-  megRef?: RefObject<HTMLDivElement | null>;
+  /** Lets the shell know when the hero scrolls out of view (Meg's greeting follows it). */
+  sectionRef?: RefObject<HTMLElement | null>;
 };
 
-/** Four concentric half-rings, outer to inner, that draw in on load. */
-const ARCH_BANDS = [
-  { r: 136, color: "var(--orange)" },
-  { r: 110, color: "var(--orange-bright)" },
-  { r: 84, color: "var(--mustard)" },
-  { r: 58, color: "var(--teal)" },
-];
+export function Hero({ onOpenMeg, sectionRef }: HeroProps) {
+  const photoRef = useRef<HTMLDivElement>(null);
 
-export function Hero({ onOpenMeg, megMood, megRef }: HeroProps) {
+  /** The photo leans a little toward the mouse. */
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const el = photoRef.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", ((e.clientX - rect.left) / rect.width - 0.5).toFixed(3));
+    el.style.setProperty("--my", ((e.clientY - rect.top) / rect.height - 0.5).toFixed(3));
+  };
+  const onPointerLeave = () => {
+    photoRef.current?.style.setProperty("--mx", "0");
+    photoRef.current?.style.setProperty("--my", "0");
+  };
+
   return (
-    <section id="top" className="site-section scroll-mt-20 pb-14 pt-12 sm:pt-16">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
-        <div className="max-w-2xl">
-          <p className="retro-eyebrow">Portfolio · est. 2014</p>
-          <h1 className="display mt-5 text-[3.1rem] leading-[0.98] text-[var(--ink)] sm:text-7xl">
-            Hi, I&apos;m <span className="text-[var(--orange)]">Omega</span>
+    <section ref={sectionRef} id="top" className="scroll-mt-20 pt-14 sm:pt-20">
+      <div className="site-wrap grid items-center gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16">
+        <div className="md:pb-24">
+          <h1 className="hero-title" aria-label="Omega Bariagaber">
+            {["Omega", "Bariagaber"].map((word, i) => (
+              <span key={word} className="hero-word" aria-hidden>
+                <span style={{ animationDelay: `${120 + i * 90}ms` }}>{word}</span>
+              </span>
+            ))}
           </h1>
-          <p className="mt-5 text-[17px] font-bold leading-snug text-[var(--ink)] sm:text-xl">
-            {SITE_ROLE}
+          <p className="hero-role mt-6 max-w-[32rem]">
+            Technical implementation leader in applied AI and data integration.
           </p>
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[var(--ink-soft)]">
-            I&apos;ve always wanted to know how things work, which is how I
-            ended up in tech. I like the technical side, but what I&apos;m best
-            at is sitting down with the people I&apos;m building for and working
-            out what they actually need.
+          <p className="prose-body mt-5 max-w-[30rem]">
+            Ten years of turning what clients need into working software, from
+            Fortune 100 rollouts to AI tools I build myself.
           </p>
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[var(--ink-soft)]">
-            Ask Meg anything about my work (or about Sosa), or scroll for the
-            projects.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={onOpenMeg} className="retro-btn retro-btn--primary">
-              Talk to Meg
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={onOpenMeg} className="btn btn--primary">
+              Ask Meg about my work
             </button>
-            <a href={SITE_LINKEDIN} target="_blank" rel="noreferrer" className="retro-btn">
-              LinkedIn
+            <a href={SITE_RESUME_PDF} target="_blank" rel="noreferrer" className="btn">
+              Download resume (PDF)
             </a>
-            <a href={SITE_RESUME_PDF} target="_blank" rel="noreferrer" className="retro-btn">
-              Resume PDF ↓
+            <a href={SITE_LINKEDIN} target="_blank" rel="noreferrer" className="btn">
+              LinkedIn
             </a>
           </div>
         </div>
 
-        <div ref={megRef} className="hero-arch">
-          <svg viewBox="0 0 300 276" className="hero-arch__svg" aria-hidden>
-            {ARCH_BANDS.map((band) => (
-              <path
-                key={band.r}
-                className="hero-arch__band"
-                stroke={band.color}
-                d={`M ${150 - band.r} 276 A ${band.r} ${band.r} 0 0 1 ${150 + band.r} 276`}
-              />
-            ))}
-          </svg>
-          <p className="hero-bubble" aria-hidden>
-            Psst — I know Omega&apos;s resume and projects. Ask me!
-          </p>
-          <button
-            type="button"
-            onClick={onOpenMeg}
-            className="hero-arch__meg"
-            aria-label="Open Meg, the resume chat"
-          >
-            <MegCharacter mood={megMood} className="meg--hero" />
-          </button>
+        <div
+          ref={photoRef}
+          className="hero-photo md:self-end"
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+        >
+          <figure className="hero-photo__frame">
+            <Image
+              src="/images/omega-cutout.png"
+              width={899}
+              height={1200}
+              priority
+              sizes="(min-width: 768px) 352px, 74vw"
+              alt="Omega smiling in a navy suit, white shirt and red tie"
+              className="block h-auto w-full"
+            />
+          </figure>
         </div>
       </div>
     </section>

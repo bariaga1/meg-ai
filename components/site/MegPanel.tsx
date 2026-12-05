@@ -6,19 +6,29 @@ import type { MegChatState } from "@/components/chat/useMegChat";
 
 type MegPanelProps = {
   open: boolean;
-  /** Corner launcher shows only when the hero Meg has scrolled away. */
-  showLauncher: boolean;
+  /** Shows Meg's hello bubble beside the corner launcher (while the hero is on screen). */
+  greet: boolean;
   chat: MegChatState;
   onOpen: () => void;
   onClose: () => void;
 };
 
-export function MegPanel({ open, showLauncher, chat, onOpen, onClose }: MegPanelProps) {
-  const launcherVisible = showLauncher && !open;
+export function MegPanel({ open, greet, chat, onOpen, onClose }: MegPanelProps) {
+  const launcherVisible = !open;
+  const greeting = greet && launcherVisible;
 
   return (
     <>
-      {/* Always mounted so it can animate in and out instead of popping. */}
+      {/* Always mounted so they can animate in and out instead of popping. */}
+      <button
+        type="button"
+        className={`site-meg-greet ${greeting ? "is-visible" : ""}`}
+        onClick={onOpen}
+        aria-hidden
+        tabIndex={-1}
+      >
+        Hi, I&apos;m Meg! Ask me anything about Omega&apos;s work.
+      </button>
       <button
         type="button"
         className={`site-meg-fab ${launcherVisible ? "is-visible" : ""}`}
@@ -27,7 +37,6 @@ export function MegPanel({ open, showLauncher, chat, onOpen, onClose }: MegPanel
         aria-hidden={!launcherVisible}
         tabIndex={launcherVisible ? 0 : -1}
       >
-        <span className="site-meg-fab__pulse" aria-hidden />
         <MegCharacter mood={chat.mood} trackPointer={false} className="meg--fab" />
       </button>
 
@@ -44,15 +53,12 @@ export function MegPanel({ open, showLauncher, chat, onOpen, onClose }: MegPanel
               <MegCharacter mood={chat.mood} className="meg--panel" />
             </div>
             <div className="site-meg-overlay__panel">
-              <div className="retro-stripes h-2 shrink-0" aria-hidden />
-              <div className="flex shrink-0 items-center justify-between gap-3 border-b-2 border-[var(--ink)] px-4 py-3">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--orange)]">
-                    Omega&apos;s resume guide
-                  </p>
-                  <p className="display text-2xl text-[var(--ink)]">Meg</p>
+                  <p className="text-lg font-semibold leading-tight text-[var(--ink)]">Meg</p>
+                  <p className="text-[13px] text-[var(--ink-soft)]">Omega&apos;s resume guide</p>
                 </div>
-                <button type="button" onClick={onClose} className="retro-btn px-3.5 py-1.5">
+                <button type="button" onClick={onClose} className="btn btn--sm">
                   Minimize
                 </button>
               </div>

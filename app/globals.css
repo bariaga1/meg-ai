@@ -2,38 +2,32 @@
 @tailwind components;
 
 /* ------------------------------------------------------------------
-   Tokens: 70s warm editorial. Cream paper, brown ink, burnt orange,
-   mustard, deep teal. `--orange` and `--teal` carry cream text at
-   4.5:1+; `--orange-bright` and `--mustard` are for decoration and
-   ink text only.
+   Tokens: warm charcoal ink on soft tinted paper, with three friendly
+   colours: pine, sun and coral. The page tint shifts per section as
+   you scroll (see SiteShell). `--ink-soft` and `--accent` clear 4.5:1
+   on every tint and on white; coral and sun carry ink text only.
    ------------------------------------------------------------------ */
 :root {
-  --paper: #f4ead6;
-  --paper-deep: #ead9bb;
-  --card: #fbf5e8;
-  --ink: #2a1a10;
-  --ink-soft: #6a5242;
-  --line: rgba(42, 26, 16, 0.16);
-  --orange: #b8481b;
-  --orange-bright: #e0662a;
-  --mustard: #e6a93a;
-  --mustard-soft: #f2d48f;
-  --teal: #1e5d58;
-  --teal-soft: #a9cfc6;
-  --rose: #e48b6e;
-  --cream: #fbf5e8;
-  --shadow-hard: 4px 4px 0 var(--ink);
-  --shadow-hard-lg: 6px 6px 0 var(--ink);
+  --paper: #f4f3ee;
+  --surface: #ffffff;
+  --ink: #2a2622;
+  --ink-soft: #5c554e;
+  --line: #ddd8cf;
+  --line-strong: #b5ada2;
+  --accent: #1f6f5c;
+  --accent-deep: #17584a;
+  --accent-soft: #dcebe4;
+  --sun: #f2b93b;
+  --sun-soft: #fbe9b8;
+  --coral: #ec7b5f;
+  --coral-soft: #f9d9cf;
 
-  /* Older names still used by the chat: map them onto the new palette. */
-  --site-paper: var(--paper);
-  --site-card: var(--card);
-  --site-line: var(--line);
+  /* Names the chat still uses. */
+  --card: var(--surface);
+  --cream: var(--surface);
   --meg-ink: var(--ink);
   --meg-ink-soft: var(--ink-soft);
-  --meg-lagoon: var(--teal);
-  --meg-lagoon-deep: #154440;
-  --meg-coral: var(--orange);
+  --meg-coral: #b3361d;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -51,172 +45,242 @@ body {
 body {
   color: var(--foreground);
   background: var(--bg, var(--background));
-}
-
-/* Film grain over everything. Never intercepts clicks. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-feature-settings: "ss01", "tnum" 0;
 }
 
 ::selection {
-  background: var(--mustard);
+  background: var(--accent-soft);
   color: var(--ink);
 }
 
-/* Fraunces at its softest and wonkiest reads as 70s display type. */
-.display {
-  font-family: var(--font-meg-display), Georgia, serif;
-  font-variation-settings:
-    "SOFT" 100,
-    "WONK" 1;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ------------------------------------------------------------------
-   Shell, sections, shared bits
+   Shell and sections
    ------------------------------------------------------------------ */
 /* `--bg` is set on <html> by SiteShell as each section reaches mid-screen;
-   the slow fade keeps the change gentle rather than a hard cut. */
+   the slow fade makes the shift felt more than seen. */
 .site-shell {
   position: relative;
   background-color: var(--bg, var(--paper));
   color: var(--ink);
   overflow-x: clip;
-  transition: background-color 1.2s ease;
+  transition: background-color 1s ease;
+}
+
+.site-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 68rem;
+  padding-inline: 1.5rem;
 }
 
 .site-section {
-  position: relative;
-  padding: 4.5rem 1.25rem 1rem;
+  padding-block: 4.5rem;
 }
 
-.retro-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+/* Section headings carry the hero's bold type down the page. */
+.section-head > h2,
+.section-head h2 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
-.retro-eyebrow::before {
-  content: "";
-  width: 1.9rem;
-  height: 0.6rem;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--orange-bright) 0 33%,
-    var(--mustard) 33% 66%,
-    var(--teal) 66% 100%
-  );
+.section-head--xl > h2 {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
 }
 
-.retro-stripes {
-  height: 12px;
-  background: linear-gradient(
-    180deg,
-    var(--orange-bright) 0 33.3%,
-    var(--mustard) 33.3% 66.6%,
-    var(--teal) 66.6% 100%
-  );
+.section-head p {
+  margin-top: 0.9rem;
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
-.retro-card {
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow-hard);
+/* Dark bands for contrast: highlights and contact. */
+.section-dark {
+  --dark: #24211d;
+  background: var(--dark);
+  color: #f4f1ea;
 }
 
-.retro-lift {
-  transition:
-    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 180ms ease;
+.section-dark .section-head h2 {
+  color: #fff;
 }
 
-.retro-lift:hover {
-  transform: translate(-2px, -3px) rotate(-0.6deg);
-  box-shadow: var(--shadow-hard-lg);
+.section-dark .section-head p {
+  color: #cfc8bd;
 }
 
-/* Buttons: pill, inked border, hard shadow that presses in. */
-.retro-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  padding: 0.6rem 1.15rem;
-  font-size: 0.875rem;
-  font-weight: 800;
+.section-dark :focus-visible {
+  outline-color: var(--sun);
+}
+
+.section-dark .card {
+  border-color: var(--dark);
+}
+
+.section-dark .lift:hover,
+.section-dark .metric-tile.is-open {
+  box-shadow: 0 5px 0 var(--sun);
+}
+
+.section-dark .btn {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.section-dark .btn:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-dark .btn--primary {
+  border-color: var(--sun);
+  background: var(--sun);
   color: var(--ink);
-  background: var(--card);
-  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.section-dark .btn--primary:hover {
+  border-color: #f5c95f;
+  background: #f5c95f;
+}
+
+/* Outlined boxes: a crisp ink line, white fill. */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem;
+}
+
+/* Resume cards are frosted: the section's sage tone shows through. */
+.card.timeline__card {
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lift {
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    background-color 160ms ease;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
 }
 
-.retro-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.retro-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--ink);
-}
-
-.retro-btn:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 3px;
-}
-
-.retro-btn--primary {
-  background: var(--orange);
-  color: var(--cream);
-}
-
-.retro-btn--teal {
-  background: var(--teal);
-  color: var(--cream);
-}
-
-.retro-btn--mustard {
-  background: var(--mustard);
+.lift:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 0 5px 0 var(--ink);
 }
 
 /* Sections rise in as they scroll into view. Browsers without
    scroll-driven animations simply show the content. */
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: retro-reveal linear both;
+    animation: reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 22%;
+    animation-range: entry 0% cover 20%;
   }
 }
 
-@keyframes retro-reveal {
+/* Section headings ink in word by word as they rise up the screen.
+   Without scroll-driven animation support they simply show at full ink. */
+.reveal-words__w {
+  display: inline-block;
+}
+@supports (animation-timeline: view()) {
+  .reveal-words__w {
+    animation: word-ink linear both;
+    animation-timeline: view();
+    animation-range: cover calc(8% + var(--i) * 5%) cover calc(26% + var(--i) * 5%);
+  }
+}
+@keyframes word-ink {
+  from {
+    opacity: 0.15;
+    translate: 0 0.3em;
+  }
+}
+
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+}
+
+.prose-body {
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------
+   Buttons and links
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  background: transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.btn--sm {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
 }
 
 /* ------------------------------------------------------------------
@@ -224,267 +288,794 @@ body::after {
    ------------------------------------------------------------------ */
 .site-nav {
   background-color: color-mix(in srgb, var(--bg, var(--paper)) 88%, transparent);
-  transition: background-color 1.2s ease;
+  transition: background-color 1s ease;
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
 .site-nav__link {
-  position: relative;
-  transition: color 160ms ease;
+  color: var(--ink-soft);
+  transition: color 150ms ease;
 }
 
-.site-nav__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 3px;
-  border-radius: 99px;
-  background: var(--orange-bright);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.site-nav__link:hover::after,
-.site-nav__link:focus-visible::after {
-  transform: scaleX(1);
+.site-nav__link:hover {
+  color: var(--ink);
 }
 
 /* ------------------------------------------------------------------
-   Hero: rainbow arch behind Meg
+   Hero
    ------------------------------------------------------------------ */
-.hero-arch {
-  position: relative;
-  display: grid;
-  place-items: end center;
-  width: min(23rem, 86vw);
-  aspect-ratio: 1 / 0.92;
-  margin-inline: auto;
+.hero-title {
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
 }
 
-.hero-arch__svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.hero-role {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
-.hero-arch__band {
-  fill: none;
-  stroke-width: 26;
-  stroke-linecap: butt;
-  stroke-dasharray: 520;
-  stroke-dashoffset: 520;
-  animation: arch-draw 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* The name rises out of its line, one word after the other, on load. */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders inside the mask. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
 }
-
-.hero-arch__band:nth-child(2) {
-  animation-delay: 0.12s;
+.hero-word:not(:last-child) {
+  margin-right: 0.22em;
 }
-.hero-arch__band:nth-child(3) {
-  animation-delay: 0.24s;
+.hero-word > span {
+  display: inline-block;
+  animation: word-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.hero-arch__band:nth-child(4) {
-  animation-delay: 0.36s;
-}
-
-@keyframes arch-draw {
-  to {
-    stroke-dashoffset: 0;
+@keyframes word-rise {
+  from {
+    translate: 0 110%;
   }
 }
 
-.hero-arch__meg {
+/* Minimal headshot: a cutout standing on the page, no frame or backdrop. It rises in on load and leans a little toward
+   the mouse. */
+.hero-photo {
   position: relative;
+  width: min(23rem, 78vw);
+  margin-inline: auto;
+}
+
+.hero-photo__frame {
+  margin: 0;
+  translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 8px);
+  rotate: calc(var(--mx, 0) * 1.2deg);
+  transform-origin: 50% 100%;
+  transition:
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: photo-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+}
+@keyframes photo-rise {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   About
+   ------------------------------------------------------------------ */
+/* Section label: the site's three colours as a little stripe, then the name. */
+.section-kicker,
+.section-head .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 0;
+  line-height: 1;
+}
+.section-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--coral) 0 33%,
+    var(--sun) 33% 66%,
+    var(--accent) 66% 100%
+  );
+}
+
+/* Sosa's polaroid. */
+.about-photo {
+  position: relative;
+  width: min(16rem, 70vw);
+  margin-inline: auto;
+}
+
+.tape {
+  position: absolute;
   z-index: 1;
-  margin-bottom: 4%;
+  top: -0.85rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.7rem;
+  translate: -50% 0;
+  rotate: -5deg;
+  background: color-mix(in srgb, var(--coral) 82%, transparent);
+}
+
+/* Photos as polaroids, each tipped a little. */
+.polaroid {
+  position: relative;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.25rem;
+  background: #fff;
+  padding: 0.55rem 0.55rem 0;
+  box-shadow: 4px 5px 0 var(--ink);
+  rotate: -2.5deg;
+}
+.polaroid--right {
+  rotate: 3deg;
+}
+.polaroid__caption {
+  padding: 0.5rem 0 0.6rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-statement {
+  max-width: 40rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Off-the-clock stickers, each with its own dot and tilt. */
+.fact-list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--ink);
+  rotate: -2deg;
+  transition: rotate 180ms ease, transform 180ms ease;
+}
+.fact-list > li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--coral);
+}
+.fact-list > li:nth-child(2) {
+  rotate: 1.5deg;
+}
+.fact-list > li:nth-child(2)::before {
+  background: var(--sun);
+}
+.fact-list > li:nth-child(3) {
+  rotate: -1deg;
+}
+.fact-list > li:nth-child(3)::before {
+  background: var(--accent);
+}
+.fact-list > li:nth-child(4) {
+  rotate: 2deg;
+}
+.fact-list > li:nth-child(4)::before {
+  background: #18453b;
+}
+.fact-list > li:hover {
+  rotate: 0deg;
+  transform: translateY(-2px);
+}
+
+/* The Spartan chip pops up Sparty on hover or tap. */
+.spartan-chip {
+  position: relative;
   cursor: pointer;
   border: 0;
   background: none;
   padding: 0;
+  color: inherit;
+  font: inherit;
 }
 
-.hero-arch__meg:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 6px;
-  border-radius: 999px;
-}
-
-/* Off-the-clock stickers on the About card, each tipped a little. */
-.sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--card);
-  padding: 0.35rem 0.8rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: rotate(-2deg);
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-li:nth-child(2) > .sticker {
-  background: var(--mustard-soft);
-  transform: rotate(1.5deg);
-}
-li:nth-child(3) > .sticker {
-  transform: rotate(-1deg);
-}
-.sticker:hover,
-li > .sticker:hover {
-  transform: rotate(0) translate(-1px, -2px);
-  box-shadow: 3px 4px 0 var(--ink);
-}
-
-/* A small coloured dot in place of an icon, cycling through the palette. */
-.sticker__dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--orange);
-}
-li:nth-child(2) > .sticker .sticker__dot {
-  background: var(--teal);
-}
-li:nth-child(3) > .sticker .sticker__dot {
-  background: var(--mustard);
-}
-li:nth-child(4) > .sticker {
-  transform: rotate(1deg);
-}
-li:nth-child(4) > .sticker .sticker__dot {
-  background: var(--teal);
-}
-
-/* MSU sticker: Sparty pops up above it on hover, focus or tap. */
-.sticker--spartan {
-  position: relative;
-  cursor: pointer;
-  transform: rotate(-1.5deg);
-}
-.sticker--spartan .sticker__dot {
-  background: #18453b;
-}
 .spartan-pop {
   position: absolute;
-  bottom: -0.6rem;
-  left: calc(100% + 0.6rem);
+  left: 50%;
+  bottom: calc(100% + 0.6rem);
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 5.5rem;
+  gap: 0.3rem;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-0.75rem, 0.5rem) scale(0.5);
-  transform-origin: 0 100%;
+  transform: translate(-50%, 8px);
   transition:
     opacity 180ms ease,
-    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: 5;
+    transform 180ms ease;
 }
+
 .spartan-pop__img {
-  display: block;
-  width: 100%;
+  width: 3.5rem;
   height: auto;
-  filter: drop-shadow(3px 3px 0 rgba(42, 26, 18, 0.35));
 }
+
 .spartan-pop__bubble {
-  margin-bottom: 0.25rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: #18453b;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 800;
   white-space: nowrap;
+  border-radius: 0.5rem;
+  background: #18453b;
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fact-list > li:has(.spartan-chip:hover) .spartan-pop,
+.spartan-chip.is-open .spartan-pop {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------------------------------------------
+   Career highlights: colored tiles that open in place
+   ------------------------------------------------------------------ */
+.tone-coral {
+  background: var(--coral);
+  color: var(--ink);
+}
+.tone-mint {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.tone-pine {
+  background: var(--accent);
   color: #fff;
 }
-.sticker--spartan:hover .spartan-pop,
-.sticker--spartan:focus-visible .spartan-pop,
-.sticker--spartan.is-open .spartan-pop {
-  opacity: 1;
-  transform: none;
+.tone-sun {
+  background: var(--sun);
+  color: var(--ink);
 }
-@media (prefers-reduced-motion: reduce) {
-  .spartan-pop {
-    transition: opacity 120ms linear;
-    transform: none;
-  }
-}
-
-/* Sosa's photo as a slightly tilted polaroid. */
-.polaroid {
-  margin: 0;
-  border: 2px solid var(--ink);
-  background: #fffaf0;
-  padding: 0.6rem 0.6rem 0;
-  box-shadow: var(--shadow-hard);
-  transform: rotate(-2.5deg);
-}
-.polaroid--tilt-right {
-  transform: rotate(2deg);
-}
-.polaroid__caption {
-  padding: 0.55rem 0 0.65rem;
-  text-align: center;
-  font-size: 0.85rem;
-  font-weight: 800;
+.tone-card {
+  background: var(--surface);
   color: var(--ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sticker {
-    transition: none;
-  }
+.metric-tile {
+  position: relative;
+  overflow: hidden;
 }
 
-.hero-bubble {
-  position: absolute;
-  z-index: 2;
-  top: 6%;
-  right: -2%;
-  max-width: 11rem;
-  padding: 0.6rem 0.85rem;
-  border: 2px solid var(--ink);
-  border-radius: 1rem 1rem 1rem 0.25rem;
-  background: var(--card);
-  box-shadow: 3px 3px 0 var(--ink);
-  font-size: 0.85rem;
+.metric-tile__figure {
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--ink);
-  animation:
-    bubble-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s both,
-    bubble-float 4s ease-in-out 1.6s infinite;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes bubble-pop {
+.metric-tile__source {
+  align-self: flex-start;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The feature box gets concentric rings in its corner, in Meg's sun. */
+.metric-tile--feature::after {
+  content: "";
+  position: absolute;
+  right: -5rem;
+  top: -5rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 999px;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 1.1rem,
+    color-mix(in srgb, var(--sun) 70%, transparent) 1.1rem 1.35rem
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.metric-tile--feature > * {
+  position: relative;
+  z-index: 1;
+}
+
+.metric-tile--feature .metric-tile__figure {
+  color: var(--sun);
+}
+
+.metric-tile--feature .metric-tile__more {
+  background-color: var(--accent);
+}
+
+.metric-tile__extras {
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* Open boxes take a whole row; later boxes backfill any gap left behind. */
+.highlight-grid {
+  grid-auto-flow: row dense;
+}
+
+/* With every box closed, the last one widens to close the gap beside it. */
+@media (min-width: 1024px) {
+  .highlight-grid:not(:has(.is-open)) > .metric-tile:last-child {
+    grid-column: span 2;
+  }
+}
+
+.metric-tile__toggle {
+  cursor: pointer;
+  color: inherit;
+  border-radius: 0.75rem;
+}
+.metric-tile__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+.metric-tile__more {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.metric-tile__more-icon {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transition: rotate 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.metric-tile.is-open .metric-tile__more-icon {
+  rotate: 135deg;
+}
+.metric-tile__toggle:hover .metric-tile__more,
+.metric-tile__toggle:focus-visible .metric-tile__more {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  transform: translateY(-1px);
+}
+
+.metric-tile.is-open {
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.metric-tile__detail > ol {
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+/* Inside an opening box the story steps rise in one after another;
+   the short summary fades back when it closes. */
+.metric-tile__in {
+  animation: tile-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes tile-in {
   from {
     opacity: 0;
-    transform: scale(0.6) rotate(-6deg);
+    translate: 0 14px;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
+}
+.metric-tile__story {
+  animation: tile-fade 0.5s ease-out 0.2s both;
+}
+@keyframes tile-fade {
+  from {
+    opacity: 0;
   }
 }
 
-@keyframes bubble-float {
+.metric-tile__step {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.metric-tile__tag {
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  padding: 0.2rem 0.7rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.metric-tile__ask {
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.55rem 1rem;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.metric-tile__ask:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+@media (max-width: 639px) {
+  .metric-tile--feature::after {
+    right: -6rem;
+    top: -6rem;
+    width: 11rem;
+    height: 11rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Experience timeline
+   ------------------------------------------------------------------ */
+.timeline {
+  position: relative;
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.date-pill {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun-soft);
+  padding: 0.25rem 0.75rem;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 12.5rem;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 12px);
+  }
+
+  .timeline__item::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: calc(12.5rem - 7px);
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg, var(--paper));
+  }
+
+  .timeline__item:nth-child(3n + 2)::before {
+    background: var(--sun);
+  }
+  .timeline__item:nth-child(3n + 3)::before {
+    background: var(--coral);
+  }
+}
+
+/* The timeline draws itself: an ink line fills the dashed track as you
+   read down, and each dot pops in when the line reaches it. */
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline::after {
+      content: "";
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      left: 12.5rem;
+      width: 2px;
+      background: var(--ink);
+      transform-origin: top;
+      animation: timeline-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .timeline__item::before {
+      z-index: 1;
+      animation: dot-pop linear both;
+      animation-timeline: view();
+      animation-range: cover calc(50vh - 2rem) cover calc(50vh + 1.5rem);
+    }
+  }
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes dot-pop {
+  0% {
+    scale: 0.45;
+    background: var(--paper);
+  }
+  70% {
+    scale: 1.3;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.diamond {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.6rem;
+  flex-shrink: 0;
+  rotate: 45deg;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   Project cards: colored cap per card
+   ------------------------------------------------------------------ */
+.project-card {
+  overflow: hidden;
+}
+
+/* Drawn headers: a mock window or phone on a tinted panel. */
+.project-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 1.25rem 1.25rem 0;
+}
+
+.project-card:nth-child(3n + 1) .project-visual {
+  background: var(--accent-soft);
+}
+.project-card:nth-child(3n + 2) .project-visual {
+  background: var(--sun-soft);
+}
+.project-card:nth-child(3n + 3) .project-visual {
+  background: var(--coral-soft);
+}
+
+.mock-window,
+.mock-phone {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  background: #fff;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .mock-window,
+.project-card:hover .mock-phone {
+  transform: translateY(-6px);
+}
+
+.mock-window {
+  width: 100%;
+  height: 88%;
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+
+.mock-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.6rem;
+}
+
+.mock-window__bar > i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.mock-window__bar > i:first-child {
+  background: var(--coral);
+}
+.mock-window__bar > i:nth-child(2) {
+  background: var(--sun);
+}
+.mock-window__bar > i:nth-child(3) {
+  background: var(--accent);
+}
+
+.mock-window__url {
+  margin-left: 0.4rem;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.1rem 0.55rem;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+.mock-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0.9rem;
+}
+
+.mock-window__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.mock-logo {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.mock-line {
+  display: block;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.mock-phone {
+  align-items: center;
+  gap: 0.3rem;
+  width: 46%;
+  height: 94%;
+  border-radius: 1.1rem 1.1rem 0 0;
+  padding: 0.55rem 0.5rem 0;
+}
+
+.mock-phone__notch {
+  width: 34%;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.mock-phone__title {
+  margin: 0.1rem 0 0;
+  font-size: 0.62rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.mock-pill {
+  width: 100%;
+  border-radius: 999px;
+  padding: 0.12rem 0;
+  font-size: 0.56rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* On hover the mocks come alive: the browser's lines type in one after
+   another, and the phone cycles through its three parking answers. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .mock-line {
+    transform-origin: left;
+    animation: line-type 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .project-card:hover .mock-line:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .project-card:hover .mock-line:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .project-card:hover .mock-pill {
+    animation: pill-cycle 2.4s ease-in-out infinite both;
+  }
+  .project-card:hover .mock-pill--no {
+    animation-delay: 0.8s;
+  }
+  .project-card:hover .mock-pill--maybe {
+    animation-delay: 1.6s;
+  }
+}
+
+@keyframes line-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pill-cycle {
   0%,
   100% {
-    translate: 0 0;
+    opacity: 0.4;
+    scale: 1;
   }
-  50% {
-    translate: 0 -5px;
+  8%,
+  30% {
+    opacity: 1;
+    scale: 1.08;
+    box-shadow: 0 0 0 1.5px var(--ink);
   }
+  40% {
+    opacity: 0.4;
+    scale: 1;
+  }
+}
+
+.mock-pill--ok {
+  background: #bfe3cf;
+}
+.mock-pill--no {
+  background: var(--coral-soft);
+}
+.mock-pill--maybe {
+  background: var(--sun-soft);
+}
+
+.tag-list > li {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
 }
 
 /* ------------------------------------------------------------------
@@ -492,9 +1083,8 @@ li:nth-child(4) > .sticker .sticker__dot {
    ------------------------------------------------------------------ */
 .marquee {
   overflow: hidden;
-  border-block: 2px solid var(--ink);
-  background: var(--ink);
-  color: var(--cream);
+  background: #24211d;
+  color: #f4f1ea;
 }
 
 .marquee__track {
@@ -510,14 +1100,21 @@ li:nth-child(4) > .sticker .sticker__dot {
 .marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 1.1rem;
-  padding: 0.85rem 1.1rem;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
   white-space: nowrap;
   font-size: 0.95rem;
 }
 
+.marquee__metric {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sun);
+}
+
 .marquee__star {
-  color: var(--mustard);
+  color: var(--sun);
 }
 
 @keyframes marquee {
@@ -527,302 +1124,35 @@ li:nth-child(4) > .sticker .sticker__dot {
 }
 
 /* ------------------------------------------------------------------
-   Highlights tiles rotate through the palette
+   Meg band
    ------------------------------------------------------------------ */
-/* Tones are set per box by the component, in impact order. */
-.tone-orange {
-  background: var(--orange);
-  color: var(--cream);
-}
-.tone-teal {
-  background: var(--teal);
-  color: var(--cream);
-}
-.tone-mustard {
-  background: var(--mustard);
-  color: var(--ink);
-}
-.tone-card {
-  background: var(--card);
-  color: var(--ink);
+.meg-band {
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
 }
 
-.metric-tile {
-  position: relative;
-  overflow: hidden;
-}
-
-/* Company chip: outlined in the box's own text colour. */
-.metric-tile__source {
-  align-self: flex-start;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* The feature box gets the sunburst rings in its corner. */
-.metric-tile--feature {
-  box-shadow: var(--shadow-hard-lg);
-}
-
-.metric-tile--feature::after {
-  content: "";
-  position: absolute;
-  right: -4.5rem;
-  top: -4.5rem;
-  width: 15rem;
-  height: 15rem;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle,
-    transparent 0 30%,
-    var(--mustard) 30% 44%,
-    var(--orange-bright) 44% 58%,
-    var(--cream) 58% 72%,
-    transparent 72%
-  );
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.metric-tile--feature > * {
-  position: relative;
-  z-index: 1;
-}
-
-.metric-tile__extras {
-  border-top: 2px dashed currentColor;
-}
-
-/* Open boxes take a whole row; later boxes backfill any gap left behind. */
-.highlight-grid {
-  grid-auto-flow: row dense;
-}
-
-.metric-tile__toggle {
-  cursor: pointer;
-  color: inherit;
-  border-radius: 0.75rem;
-}
-.metric-tile__toggle:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 6px;
-}
-
-/* A pill that reads as a button, so the box looks clickable. */
-.metric-tile__more {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-.metric-tile__more-icon {
-  font-size: 15px;
-  line-height: 1;
-}
-.metric-tile__toggle:hover .metric-tile__more,
-.metric-tile__toggle:focus-visible .metric-tile__more {
-  background-color: color-mix(in srgb, currentColor 14%, transparent);
-  transform: translateY(-1px);
-}
-
-.metric-tile.is-open {
-  box-shadow: var(--shadow-hard-lg);
-}
-
-.metric-tile__detail > ol {
-  border-top: 2px dashed currentColor;
-}
-.metric-tile.is-open .metric-tile__detail {
-  animation: tile-detail-in 0.35s ease-out both;
-}
-@keyframes tile-detail-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-.metric-tile__step {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-.metric-tile__tag {
-  border-radius: 999px;
-  background: color-mix(in srgb, currentColor 14%, transparent);
-  padding: 0.2rem 0.7rem;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.metric-tile__ask {
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--ink);
-  padding: 0.5rem 1rem;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: left;
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.metric-tile__ask:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.metric-tile__ask:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .metric-tile.is-open .metric-tile__detail {
-    animation: none;
-  }
-  .metric-tile__more,
-  .metric-tile__ask {
-    transition: none;
-  }
-}
-
-/* Phones: smaller rings tucked further into the corner, clear of the number. */
-@media (max-width: 639px) {
-  .metric-tile--feature::after {
-    right: -5rem;
-    top: -5rem;
-    width: 10rem;
-    height: 10rem;
-    opacity: 0.7;
-  }
+.meg-band:hover {
+  box-shadow: 0 5px 0 var(--ink);
+  transform: translateY(-3px);
 }
 
 /* ------------------------------------------------------------------
-   Experience timeline
+   Meg character (SVG). She keeps her own sunny palette here so the
+   page tokens can stay quiet.
    ------------------------------------------------------------------ */
-.timeline {
-  position: relative;
+.meg {
+  --ink: #2a2622;
+  --cream: #ffffff;
+  --mustard: #f2b93b;
+  --orange-bright: #e8772e;
+  --rose: #ee9a7e;
+  --teal: #1f6f5c;
 }
 
-.timeline__item {
-  position: relative;
-}
-
-@media (min-width: 640px) {
-  .timeline::before {
-    content: "";
-    position: absolute;
-    top: 0.5rem;
-    bottom: 0.5rem;
-    left: 12.5rem;
-    width: 2px;
-    background: repeating-linear-gradient(
-      180deg,
-      var(--ink) 0 6px,
-      transparent 6px 12px
-    );
-  }
-
-  .timeline__item::before {
-    content: "";
-    position: absolute;
-    top: 0.35rem;
-    left: calc(12.5rem - 7px);
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    background: var(--orange-bright);
-  }
-
-  .timeline__item:nth-child(2n)::before {
-    background: var(--mustard);
-  }
-  .timeline__item:nth-child(3n)::before {
-    background: var(--teal);
-  }
-}
-
-.diamond {
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-top: 0.55rem;
-  flex-shrink: 0;
-  rotate: 45deg;
-  background: var(--orange-bright);
-}
-
-/* ------------------------------------------------------------------
-   Project cards: colored cap per card
-   ------------------------------------------------------------------ */
-.project-card__cap {
-  height: 1.1rem;
-  border-bottom: 2px solid var(--ink);
-  border-radius: 1.1rem 1.1rem 0 0;
-}
-
-.project-card:nth-child(3n + 1) .project-card__cap {
-  background: var(--orange-bright);
-}
-.project-card:nth-child(3n + 2) .project-card__cap {
-  background: var(--mustard);
-}
-.project-card:nth-child(3n + 3) .project-card__cap {
-  background: var(--teal);
-}
-
-/* ------------------------------------------------------------------
-   Meg feature card
-   ------------------------------------------------------------------ */
-.site-meg-feature {
-  position: relative;
-  overflow: hidden;
-  background: var(--teal);
-  color: var(--cream);
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow-hard-lg);
-}
-
-.site-meg-feature::after {
-  content: "";
-  position: absolute;
-  right: -3.5rem;
-  bottom: -3.5rem;
-  width: 13rem;
-  height: 13rem;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle,
-    transparent 0 32%,
-    var(--orange-bright) 32% 46%,
-    var(--mustard) 46% 60%,
-    var(--paper) 60% 74%,
-    transparent 74%
-  );
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------
-   Meg character (SVG sticker)
-   ------------------------------------------------------------------ */
 .meg {
   position: relative;
   display: block;
@@ -834,17 +1164,13 @@ li:nth-child(4) > .sticker .sticker__dot {
   animation: meg-enter 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.meg--hero {
-  width: min(13rem, 52vw);
-  height: min(13rem, 52vw);
-}
 .meg--panel {
   width: 88px;
   height: 88px;
 }
 .meg--fab {
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
 }
 .meg--badge {
   width: 64px;
@@ -1171,7 +1497,7 @@ li:nth-child(4) > .sticker .sticker__dot {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(42, 26, 16, 0.32);
+  background: rgba(42, 38, 34, 0.3);
   cursor: pointer;
   pointer-events: auto;
 }
@@ -1186,7 +1512,7 @@ li:nth-child(4) > .sticker .sticker__dot {
   align-items: center;
   pointer-events: none;
   padding-top: 3rem;
-  animation: site-meg-sheet-in 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  animation: site-meg-sheet-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-meg-overlay__mascot {
@@ -1207,10 +1533,10 @@ li:nth-child(4) > .sticker .sticker__dot {
   flex: 1;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1.5rem 1.5rem 0 0;
-  background: var(--card);
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow-hard-lg);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -20px rgba(42, 38, 34, 0.35);
   pointer-events: auto;
 }
 
@@ -1239,15 +1565,15 @@ li:nth-child(4) > .sticker .sticker__dot {
   border-radius: 999px;
   background: transparent;
   cursor: pointer;
-  /* Hidden until the hero Meg scrolls away; then she pops up from the corner. */
+  /* Hidden until the hero Meg scrolls away; then she rises from the corner. */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(24px) scale(0.4) rotate(-30deg);
+  transform: translateY(16px) scale(0.8);
   transition:
-    opacity 220ms ease,
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    visibility 0s linear 420ms;
+    opacity 200ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 300ms;
 }
 
 .site-meg-fab.is-visible {
@@ -1256,53 +1582,63 @@ li:nth-child(4) > .sticker .sticker__dot {
   pointer-events: auto;
   transform: none;
   transition:
-    opacity 220ms ease,
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 200ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s;
 }
 
 .site-meg-fab:hover {
-  transform: scale(1.07) rotate(-4deg);
+  transform: scale(1.05);
 }
 
-.site-meg-fab.is-visible .site-meg-fab__pulse {
-  animation: site-meg-fab-pulse 2.4s ease-out 0.4s infinite;
-}
-
-.site-meg-fab:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 4px;
-}
-
-.site-meg-fab__pulse {
-  position: absolute;
-  inset: 4px;
-  border-radius: 999px;
-  border: 3px solid var(--orange-bright);
+/* Meg's hello beside the corner launcher, shown while the hero is on screen. */
+.site-meg-greet {
+  position: fixed;
+  z-index: 55;
+  right: calc(max(1.1rem, env(safe-area-inset-right)) + 5.5rem);
+  bottom: calc(max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem)) + 3.25rem);
+  width: 11rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  rotate: -2deg;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transform: translateY(8px) scale(0.9);
+  transition:
+    opacity 200ms ease,
+    transform 300ms cubic-bezier(0.34, 1.5, 0.64, 1),
+    visibility 0s linear 300ms;
+}
+
+.site-meg-greet.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 200ms ease 0.9s,
+    transform 300ms cubic-bezier(0.34, 1.5, 0.64, 1) 0.9s,
+    visibility 0s 0.9s;
 }
 
 @keyframes site-meg-sheet-in {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes site-meg-fab-pulse {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.9);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.3);
   }
 }
 
@@ -1328,14 +1664,14 @@ li:nth-child(4) > .sticker .sticker__dot {
   }
 
   .site-meg-overlay__panel {
-    border-radius: 1.35rem;
+    border-radius: 1rem;
   }
 }
 
 @keyframes site-meg-dock-in {
   from {
     opacity: 0;
-    transform: translateX(26px);
+    transform: translateX(20px);
   }
   to {
     opacity: 1;
@@ -1347,43 +1683,29 @@ li:nth-child(4) > .sticker .sticker__dot {
    Chat thread
    ------------------------------------------------------------------ */
 .meg-online-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: #4fae6a;
-  animation: meg-status-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes meg-status-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
+  background: #2f9e6a;
+  box-shadow: 0 0 0 3px #d6efe2;
 }
 
 .meg-chip {
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--paper);
+  background: var(--surface);
   padding: 0.45rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    background-color 160ms ease;
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .meg-chip:hover {
-  background: var(--mustard-soft);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .meg-chip:disabled {
@@ -1393,56 +1715,55 @@ li:nth-child(4) > .sticker .sticker__dot {
 .meg-thread {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .meg-bubble {
-  max-width: 82%;
+  max-width: 85%;
   padding: 0.65rem 0.9rem;
   font-size: 0.9375rem;
-  line-height: 1.45;
+  line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
-  border: 2px solid var(--ink);
-  animation: bubble-in 260ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation: bubble-in 200ms ease-out both;
 }
 
 @keyframes bubble-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.97);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .meg-bubble--user {
   margin-left: auto;
-  border-radius: 1.15rem 1.15rem 0.3rem 1.15rem;
-  background: var(--orange);
-  color: var(--cream);
-  box-shadow: 2px 2px 0 var(--ink);
+  border-radius: 0.875rem 0.875rem 0.25rem 0.875rem;
+  background: var(--accent);
+  color: #fff;
 }
 
 .meg-bubble--meg {
   margin-right: auto;
-  border-radius: 1.15rem 1.15rem 1.15rem 0.3rem;
+  border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .meg-composer {
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: box-shadow 160ms ease;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .meg-composer:focus-within {
-  box-shadow: 3px 3px 0 var(--orange-bright);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .meg-loading {
@@ -1454,14 +1775,9 @@ li:nth-child(4) > .sticker .sticker__dot {
 }
 
 .meg-shimmer-bar {
-  height: 0.6rem;
+  height: 0.55rem;
   border-radius: 999px;
-  background: linear-gradient(
-    100deg,
-    var(--paper-deep) 20%,
-    var(--mustard-soft) 45%,
-    var(--paper-deep) 70%
-  );
+  background: linear-gradient(100deg, var(--line) 20%, #eef0f2 45%, var(--line) 70%);
   background-size: 220% 100%;
   animation: meg-shimmer 1.35s ease-in-out infinite;
 }
@@ -1483,33 +1799,31 @@ li:nth-child(4) > .sticker .sticker__dot {
 
 .meg-dots > span {
   display: block;
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 999px;
-  background: var(--orange-bright);
+  background: var(--accent);
   animation: meg-dot-bounce 1.05s ease-in-out infinite;
 }
 
 .meg-dots > span:nth-child(2) {
   animation-delay: 0.14s;
-  background: var(--mustard);
 }
 
 .meg-dots > span:nth-child(3) {
   animation-delay: 0.28s;
-  background: var(--teal);
 }
 
 @keyframes meg-dot-bounce {
   0%,
   80%,
   100% {
-    opacity: 0.4;
-    transform: translateY(0) scale(0.85);
+    opacity: 0.35;
+    transform: translateY(0);
   }
   40% {
     opacity: 1;
-    transform: translateY(-3px) scale(1);
+    transform: translateY(-3px);
   }
 }
 
@@ -1528,11 +1842,11 @@ li:nth-child(4) > .sticker .sticker__dot {
 
 .meg-caret {
   display: inline-block;
-  width: 0.5em;
+  width: 0.45em;
   height: 1em;
   margin-left: 0.15em;
   vertical-align: -0.12em;
-  background: var(--orange-bright);
+  background: var(--accent);
   animation: meg-caret 1s steps(1, end) infinite;
 }
 
@@ -1548,13 +1862,13 @@ li:nth-child(4) > .sticker .sticker__dot {
 }
 
 .meg-rise {
-  animation: meg-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: meg-rise 0.4s ease-out both;
 }
 
 @keyframes meg-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -1570,19 +1884,29 @@ li:nth-child(4) > .sticker .sticker__dot {
     scroll-behavior: auto;
   }
 
+  .site-meg-greet,
+  .hero-word > span,
+  .hero-photo__frame,
+  .mock-window,
+  .mock-phone,
+  .marquee__track,
   .site-shell,
   .site-nav,
+  .fact-list > li,
   .reveal,
-  .hero-arch__band,
-  .hero-bubble,
-  .marquee__track,
-  .retro-lift,
+  .reveal-words__w,
+  .lift,
+  .meg-band,
+  .metric-tile__in,
+  .metric-tile__story,
+  .metric-tile__more,
+  .metric-tile__more-icon,
+  .metric-tile__ask,
+  .spartan-pop,
   .meg,
   .meg *,
   .site-meg-overlay__shell,
   .site-meg-fab,
-  .site-meg-fab__pulse,
-  .meg-online-dot,
   .meg-bubble,
   .meg-shimmer-bar,
   .meg-dots > span,
@@ -1593,12 +1917,16 @@ li:nth-child(4) > .sticker .sticker__dot {
     transition: none !important;
   }
 
-  .hero-arch__band {
-    stroke-dashoffset: 0;
+  .lift:hover,
+  .meg-band:hover {
+    transform: none;
   }
 
-  .retro-lift:hover {
-    transform: none;
+  .hero-photo__frame {
+    translate: none !important;
+  }
+  .hero-photo__frame {
+    rotate: none !important;
   }
 
   /* Static marquee: let it wrap instead of scrolling. */
